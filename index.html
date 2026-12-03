@@ -120,7 +120,7 @@
             color: var(--mp-text);
         }
         body.dark-mode aside,
-        body.dark-mode nav.md\:hidden,
+        body.dark-mode nav.lg\:hidden,
         body.dark-mode .bg-white { background-color: var(--mp-surface); color: var(--mp-text); border-color: var(--mp-border); }
         body.dark-mode .bg-white\/90,
         body.dark-mode .bg-white\/80 { background-color: var(--mp-surface-glass); color: var(--mp-text); border-color: var(--mp-border); }
@@ -144,6 +144,13 @@
         body.dark-mode .text-amber-800,
         body.dark-mode .text-amber-900,
         body.dark-mode .text-amber-950 { color: #FCD34D; }
+        body.dark-mode .text-crimson,
+        body.dark-mode .text-red-700,
+        body.dark-mode .text-red-800 { color: #FCA5A5; }
+        body.dark-mode .text-red-900,
+        body.dark-mode .text-red-950 { color: #FECACA; }
+        body.dark-mode .text-emerald-900,
+        body.dark-mode .text-emerald-950 { color: #A7F3D0; }
         body.dark-mode [class*="border-slate-"],
         body.dark-mode [class*="border-sage-"],
         body.dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: var(--mp-border); }
@@ -155,15 +162,26 @@
         body.dark-mode .atalho-chip-active { background-color: #1E3F30 !important; border-color: #6EE7B7 !important; color: #6EE7B7 !important; }
         body.dark-mode input:focus-visible, body.dark-mode select:focus-visible, body.dark-mode button:focus-visible { box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.22); }
         body.dark-mode #spending-thermometer-card { background: linear-gradient(135deg, #12221B 0%, #172B22 100%); }
+        body.dark-mode #spending-thermometer-card.border-red-300 { background: linear-gradient(135deg, #241317 0%, #191318 100%); border-color: #991B1B; }
+        body.dark-mode #spending-thermometer-card.border-amber-300 { background: linear-gradient(135deg, #241D11 0%, #1A1B14 100%); border-color: #92400E; }
+        body.dark-mode #spending-thermometer-card.border-emerald-300 { background: linear-gradient(135deg, #10241C 0%, #142B22 100%); border-color: #065F46; }
+        @media (max-width: 1023px) {
+            input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+        }
+        .touch-action-btn { min-height: 36px; min-width: 36px; display: inline-flex; align-items: center; justify-content: center; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col md:flex-row pb-24 md:pb-0">
+<body class="min-h-screen flex flex-col lg:flex-row pb-24 lg:pb-0">
 
     <!-- CONTAINER DE NOTIFICAÇÕES FLUTUANTES (TOASTS) -->
-    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 md:px-0"></div>
+    <div id="toast-container" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-4 z-50 flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
 
     <!-- MENU LATERAL (DESKTOP) -->
-    <aside class="hidden md:flex flex-col w-64 bg-white border-r border-slate-200/70 p-5 fixed h-full z-20">
+    <aside class="hidden lg:flex flex-col w-64 bg-white border-r border-slate-200/70 p-5 fixed h-full z-20 overflow-y-auto">
         <div class="flex items-center gap-3 mb-7 px-1">
             <div class="w-10 h-10 rounded-2xl hero-gradient flex items-center justify-center text-white font-extrabold text-xl shadow-md shrink-0">
                 M
@@ -237,14 +255,14 @@
     </aside>
 
     <!-- CONTEÚDO PRINCIPAL -->
-    <main class="flex-1 md:ml-64 p-4 md:p-7 max-w-6xl mx-auto w-full min-w-0">
+    <main class="flex-1 lg:ml-64 p-4 sm:p-6 lg:p-7 max-w-6xl mx-auto w-full min-w-0">
         
         <!-- HEADER SUPERIOR -->
         <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 mb-6">
             <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="text-[11px] font-bold text-sage-600 uppercase tracking-wider">Fase Atual: Formação &amp; Hábito</span>
-                    <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-sage-100 text-forest" id="header-burn-badge">8 Blocos + Extra 50/50</span>
+                    <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-sage-100 text-forest" id="header-burn-badge">Saldo Real • Extra Livre</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight mt-0.5 leading-tight" id="page-title">Saldo &amp; Termômetro</h2>
             </div>
@@ -407,6 +425,7 @@
                     </div>
                     <span id="sankey-resumo-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sage-50 text-forest money-val">Aguardando lançamentos</span>
                 </summary>
+                <p class="lg:hidden text-[10px] text-slate-400 mt-3 -mb-2">↔ Deslize horizontalmente para visualizar todo o fluxo</p>
                 <div id="sankey-chart-container" class="w-full overflow-x-auto mt-4 pt-4 border-t border-slate-100"></div>
             </details>
         </section>
@@ -424,8 +443,8 @@
                         </div>
                         <p class="text-xs text-slate-400 mt-1">
                             Renda Base Referência: <strong class="text-slate-600 money-val" id="plan-regular-ref">R$ 1.500,00</strong> • 
-                            Renda Extra (50/50): <strong class="text-forest money-val" id="plan-extra-ref">R$ 0,00</strong> •
-                            <span class="text-emerald-700 font-semibold">Nota: priorize os R$ 150 de Investimentos na Reserva de Emergência (3 a 6 meses de Custos Fixos)</span>
+                            Renda Extra no Mês: <strong class="text-forest money-val" id="plan-extra-ref">R$ 0,00</strong> •
+                            <span class="text-emerald-700 font-semibold">Regra 50/50 é opcional por lançamento</span>
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -673,8 +692,8 @@
                         </button>
                     </div>
                 </div>
-                <div id="dashboard-transactions-mobile" class="md:hidden space-y-2.5"></div>
-                <div class="hidden md:block overflow-x-auto">
+                <div id="dashboard-transactions-mobile" class="lg:hidden space-y-2.5"></div>
+                <div class="hidden lg:block overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-slate-100 text-[11px] uppercase text-slate-400">
@@ -704,7 +723,7 @@
                         
                         <div>
                             <label class="block text-xs font-medium text-slate-600 mb-1">Valor da Entrada (R$)</label>
-                            <input type="number" step="0.01" min="0.01" id="ent-valor" required oninput="calcularPreviaDistribuicao()" placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base font-bold text-forest focus:outline-none focus:border-sage-500">
+                            <input type="number" inputmode="decimal" step="0.01" min="0.01" id="ent-valor" required oninput="calcularPreviaDistribuicao()" placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base font-bold text-forest focus:outline-none focus:border-sage-500">
                         </div>
 
                         <div>
@@ -715,12 +734,12 @@
                             <select id="ent-categoria" required onchange="verificarCategoriaExtra()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sage-500"></select>
                         </div>
 
-                        <div class="p-3 rounded-2xl bg-sage-50/70 border border-sage-200/80 flex items-center justify-between">
+                        <div class="p-3 rounded-2xl bg-sage-50/70 border border-sage-200/80 flex items-center justify-between gap-3">
                             <div>
-                                <span class="text-xs font-bold text-forest block">Renda Extra (Regra 50/50)</span>
-                                <span class="text-[10px] text-slate-500">50% Investimentos • 50% Lazer/Sonhos</span>
+                                <span class="text-xs font-bold text-forest block">Aplicar Regra 50/50 (Opcional)</span>
+                                <span class="text-[10px] text-slate-500">Desmarcado = 100% livre no caixa (sem obrigar 50% p/ investimento)</span>
                             </div>
-                            <input type="checkbox" id="ent-is-extra" onchange="calcularPreviaDistribuicao()" class="w-5 h-5 accent-forest rounded cursor-pointer">
+                            <input type="checkbox" id="ent-is-extra" onchange="calcularPreviaDistribuicao()" class="w-5 h-5 accent-forest rounded cursor-pointer shrink-0">
                         </div>
 
                         <div id="ent-preview-box" class="hidden bg-slate-800 text-white rounded-2xl p-3.5 text-xs space-y-2">
@@ -746,9 +765,10 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 mb-1">Modalidade</label>
-                                <select id="ent-recorrencia" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sage-500">
+                                <select id="ent-recorrencia" onchange="sincronizarCheckboxExtraPorModalidade()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sage-500">
                                     <option value="Mensal">Renda Base (Mensal)</option>
-                                    <option value="Extra_50_50">Extra (50/50)</option>
+                                    <option value="Extra_Livre">Extra (Livre no Caixa)</option>
+                                    <option value="Extra_50_50">Extra (Regra 50/50)</option>
                                     <option value="Unica">Única (Base)</option>
                                 </select>
                             </div>
@@ -770,8 +790,8 @@
                             <h3 class="font-bold text-slate-800 text-base">Histórico de Entradas do Mês</h3>
                             <button type="button" onclick="switchTab('carreira')" class="text-xs font-bold text-forest bg-sage-50 hover:bg-sage-100 px-3 py-1.5 rounded-xl transition">Simular plantão em 10 anos →</button>
                         </div>
-                    <div id="lista-entradas-mobile" class="md:hidden space-y-2.5"></div>
-                    <div class="hidden md:block overflow-x-auto">
+                    <div id="lista-entradas-mobile" class="lg:hidden space-y-2.5"></div>
+                    <div class="hidden lg:block overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="border-b border-slate-100 text-[11px] uppercase text-slate-400">
@@ -815,7 +835,7 @@
                         <input type="hidden" id="sai-id">
                         <div>
                             <label class="block text-xs font-medium text-slate-600 mb-1">Valor (R$)</label>
-                            <input type="number" step="0.01" min="0.01" id="sai-valor" required oninput="avaliarImpactoSaidaTempoReal(); atualizarPreviaParcelas(); atualizarPreviaSplit()" placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base font-bold text-crimson focus:outline-none focus:border-sage-500">
+                            <input type="number" inputmode="decimal" step="0.01" min="0.01" id="sai-valor" required oninput="avaliarImpactoSaidaTempoReal(); atualizarPreviaParcelas(); atualizarPreviaSplit()" placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base font-bold text-crimson focus:outline-none focus:border-sage-500">
                         </div>
 
                         <div>
@@ -953,8 +973,8 @@
 
                     <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-100">
                         <h3 class="font-bold text-slate-800 text-base mb-4">Histórico de Despesas do Mês</h3>
-                    <div id="lista-saidas-mobile" class="md:hidden space-y-2.5"></div>
-                    <div class="hidden md:block overflow-x-auto">
+                    <div id="lista-saidas-mobile" class="lg:hidden space-y-2.5"></div>
+                    <div class="hidden lg:block overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="border-b border-slate-100 text-[11px] uppercase text-slate-400">
@@ -1054,7 +1074,7 @@
                 </div>
 
                 <!-- 3 CARDS DE HORIZONTE: 2 ANOS, 5 ANOS E 10 ANOS -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="proj-horizontes-cards">
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="proj-horizontes-cards">
                     <!-- Preenchido dinamicamente via JS -->
                 </div>
 
@@ -1184,7 +1204,8 @@
                             </div>
                             <span class="text-xs font-bold text-forest bg-sage-50 px-3 py-1 rounded-xl money-val" id="inv-table-sum-badge">Total: R$ 0,00</span>
                         </div>
-                        <div class="overflow-x-auto">
+                        <div id="lista-investimentos-mobile" class="lg:hidden space-y-2.5"></div>
+                        <div class="hidden lg:block overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
                                     <tr class="border-b border-slate-100 text-[11px] uppercase text-slate-400">
@@ -1222,7 +1243,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 mb-6">
                     <div class="p-4 rounded-2xl bg-sage-50/70 border border-sage-100">
                         <span class="text-xs text-slate-500">Saldo Atual Blindado (Depositado)</span>
                         <p class="text-2xl font-extrabold text-forest mt-1 money-val" id="res-saldo-atual">R$ 0,00</p>
@@ -1272,7 +1293,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-600 mb-1">Valor (R$)</label>
-                            <input type="number" step="0.01" min="0.01" id="res-valor" required placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                            <input type="number" inputmode="decimal" step="0.01" min="0.01" id="res-valor" required placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-600 mb-1">Onde está guardado / Liquidez</label>
@@ -1300,7 +1321,8 @@
                         <h3 class="font-bold text-slate-800 text-base">Histórico de Depósitos e Movimentações da Reserva</h3>
                         <span class="text-xs font-bold text-forest bg-sage-50 px-3 py-1 rounded-xl money-val" id="res-table-sum-badge">Saldo: R$ 0,00</span>
                     </div>
-                    <div class="overflow-x-auto">
+                    <div id="lista-reserva-mobile" class="lg:hidden space-y-2.5"></div>
+                    <div class="hidden lg:block overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="border-b border-slate-100 text-[11px] uppercase text-slate-400">
@@ -1615,7 +1637,7 @@
     </main>
 
     <!-- BARRA DE NAVEGAÇÃO INFERIOR (MOBILE - 5 ITENS + GAVETA MAIS) -->
-    <nav class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 pt-2 flex justify-around items-center z-30 shadow-lg">
+    <nav class="mobile-bottom-nav lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 pt-2 flex justify-around items-center z-30 shadow-lg">
         <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mobile-nav-btn mobile-nav-active flex flex-col items-center gap-0.5 text-[10px] text-slate-500">
             <i data-lucide="wallet" class="w-5 h-5"></i><span>Saldo</span>
         </button>
@@ -1635,7 +1657,7 @@
 
     <!-- MODAL GAVETA "MAIS" (MOBILE) -->
     <div id="modal-mobile-more" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-end justify-center z-50">
-        <div class="bg-white rounded-t-3xl p-5 w-full max-w-md space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+        <div class="bg-white rounded-t-3xl p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] w-full max-w-md space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between">
                 <h3 class="font-extrabold text-slate-800 text-base">Todas as Telas &amp; Ferramentas</h3>
                 <button type="button" onclick="closeModal('modal-mobile-more')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -1787,6 +1809,13 @@
                         <span>Acumular sobra de <strong>6. Conhecimento</strong> (livros, cursos, congressos)</span>
                     </label>
                 </div>
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <label for="cfg-termometro-modo" class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider block">🌡️ Base de Cálculo do Termômetro</label>
+                    <select id="cfg-termometro-modo" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-forest">
+                        <option value="real">Saldo Real em Conta (Entradas reais + caixa disponível)</option>
+                        <option value="estimado">Orçamento Previsto (Base estimada dos 8 blocos)</option>
+                    </select>
+                </div>
                 <div class="p-3 rounded-xl bg-sage-50/80 border border-sage-200 text-[11px] text-slate-600">
                     💡 <strong>Dica Estratégica:</strong> Construa sua Reserva de Emergência dentro dos <strong>10% de Investimentos (R$ 150/mês)</strong> priorizando liquidez diária até acumular de 3 a 6 meses dos seus Custos Fixos (R$ 1.800 a R$ 3.600).
                 </div>
@@ -1901,7 +1930,7 @@ END $$;</pre>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Valor (R$)</label>
-                        <input type="number" step="0.01" min="0.01" id="exp-valor" required placeholder="0,00" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold text-crimson">
+                        <input type="number" inputmode="decimal" step="0.01" min="0.01" id="exp-valor" required placeholder="0,00" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold text-crimson">
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Pagamento</label>
@@ -2207,7 +2236,8 @@ END $$;</pre>
             meses_meta_reserva: 6,
             custo_fixo_estimado: 0,
             rollover_metas: true,
-            rollover_conhecimento: true
+            rollover_conhecimento: true,
+            termometro_modo: 'real'
         };
 
         let projConfig = {
@@ -2245,6 +2275,28 @@ END $$;</pre>
             } catch (e) {
                 console.warn('Armazenamento local indisponível no momento:', e);
             }
+        }
+
+        // Helpers de data no fuso local (evita virada antecipada de dia/mês após 21h no Brasil UTC-3)
+        function getLocalDateISO(d = new Date()) {
+            const ano = d.getFullYear();
+            const mes = String(d.getMonth() + 1).padStart(2, '0');
+            const dia = String(d.getDate()).padStart(2, '0');
+            return `${ano}-${mes}-${dia}`;
+        }
+
+        function getLocalMonthISO(d = new Date()) {
+            const ano = d.getFullYear();
+            const mes = String(d.getMonth() + 1).padStart(2, '0');
+            return `${ano}-${mes}`;
+        }
+
+        function calcularSaldoDisponivelReal() {
+            const totalSaldoInicialContas = contasBancarias.reduce((acc, c) => acc + toNum(c.saldoInicial), 0);
+            const totalEntradasGlobal = transacoes.filter(t => t.tipo === 'entrada').reduce((acc, t) => acc + toNum(t.valor), 0);
+            const totalSaidasPagasGlobal = transacoes.filter(t => t.tipo === 'saida' && !isTransacaoPendente(t)).reduce((acc, t) => acc + toNum(t.valor), 0);
+            const totalAportesReservaGlobal = reservaMovs.filter(r => r.tipo === 'aporte' && isReservaAfetaCaixa(r)).reduce((acc, r) => acc + toNum(r.valor), 0);
+            return totalSaldoInicialContas + totalEntradasGlobal - totalSaidasPagasGlobal - totalAportesReservaGlobal;
         }
 
         const CATALOGO_CATEGORIAS_SAIDA = [
@@ -2322,6 +2374,7 @@ END $$;</pre>
             }
             if (c.rollover_metas === undefined) c.rollover_metas = true;
             if (c.rollover_conhecimento === undefined) c.rollover_conhecimento = true;
+            if (c.termometro_modo !== 'real' && c.termometro_modo !== 'estimado') c.termometro_modo = 'real';
             return c;
         }
 
@@ -2550,7 +2603,7 @@ END $$;</pre>
                 origem: contasBancarias[idxO].id,
                 destino: contasBancarias[idxD].id,
                 valor: val,
-                data: new Date().toISOString().slice(0, 10)
+                data: getLocalDateISO()
             });
             safeSetStorage('mp_transferencias_contas', JSON.stringify(transferenciasContas));
             agendarSyncExtrasNuvem();
@@ -2606,7 +2659,7 @@ END $$;</pre>
                 const ano = m[3].length === 2 ? '20' + m[3] : m[3];
                 return `${ano}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
             }
-            return new Date().toISOString().slice(0, 10);
+            return getLocalDateISO();
         }
 
         function normalizarValorCSV(raw) {
@@ -2988,10 +3041,7 @@ END $$;</pre>
         }
 
         async function conciliarSaldoPrompt() {
-            const totalEntradasGlobal = transacoes.filter(t => t.tipo === 'entrada').reduce((acc, t) => acc + toNum(t.valor), 0);
-            const totalSaidasPagasGlobal = transacoes.filter(t => t.tipo === 'saida' && !isTransacaoPendente(t)).reduce((acc, t) => acc + toNum(t.valor), 0);
-            const totalAportesReservaGlobal = reservaMovs.filter(r => r.tipo === 'aporte' && isReservaAfetaCaixa(r)).reduce((acc, r) => acc + toNum(r.valor), 0);
-            const saldoAtual = totalEntradasGlobal - totalSaidasPagasGlobal - totalAportesReservaGlobal;
+            const saldoAtual = calcularSaldoDisponivelReal();
 
             const resp = await abrirDialogoCustom({
                 titulo: 'Conciliar Saldo com o Banco',
@@ -3007,7 +3057,7 @@ END $$;</pre>
             const diff = Math.round((saldoReal - saldoAtual) * 100) / 100;
             if (Math.abs(diff) < 0.01) return showToast('Seu saldo já está 100% conciliado!');
 
-            const hojeStr = new Date().toISOString().slice(0, 10);
+            const hojeStr = getLocalDateISO();
             const isPos = diff > 0;
             const payload = {
                 tipo: isPos ? 'entrada' : 'saida',
@@ -3119,7 +3169,7 @@ END $$;</pre>
                         ${emAberto > 0 ? `<button type="button" onclick="pagarFaturaCartaoMes()" class="text-xs font-bold text-white hero-gradient px-3.5 py-1.5 rounded-xl shadow-sm hover:opacity-95 transition">Pagar Fatura (${formatBRL(emAberto)})</button>` : `<span class="text-[11px] font-bold text-forest bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl">✓ Fatura em dia</span>`}
                     </div>
                 </div>
-                <div class="grid grid-cols-3 gap-3 text-xs mb-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs mb-3">
                     <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200">
                         <span class="text-[10px] text-amber-800 font-bold uppercase block">Em Aberto</span>
                         <strong class="text-sm font-extrabold text-amber-950 money-val">${formatBRL(emAberto)}</strong>
@@ -3137,7 +3187,7 @@ END $$;</pre>
                     <div class="h-full ${corBarra} rounded-full transition-all" style="width: ${percLimite}%"></div>
                 </div>
                 ${(() => {
-                    const mesBase = document.getElementById('month-filter')?.value || new Date().toISOString().slice(0, 7);
+                    const mesBase = document.getElementById('month-filter')?.value || getLocalMonthISO();
                     const [aBase, mBase] = mesBase.split('-').map(Number);
                     const proximos6 = [];
                     let soma6m = 0;
@@ -3181,7 +3231,7 @@ END $$;</pre>
 
             const isCredito = formaPgto === 'Cartão de Crédito';
             const contaId = document.getElementById('exp-conta')?.value || contasBancarias[0]?.id;
-            const dataHoje = new Date().toISOString().slice(0, 10);
+            const dataHoje = getLocalDateISO();
             const fatInfo = isCredito ? calcularDataFaturaCartao(dataHoje) : { dataFatura: dataHoje, virouMes: false, dataOriginalBR: '' };
             const descFinalExp = fatInfo.virouMes ? `${descricao} [Compra ${fatInfo.dataOriginalBR}]` : descricao;
             const payload = {
@@ -3223,7 +3273,12 @@ END $$;</pre>
                 }
                 document.getElementById('form-saida-expressa').reset();
                 closeModal('modal-quick-choice');
-                showToast(isCredito ? `Lançado na Fatura do Cartão (${formatBRL(valor)})!` : `Despesa de ${formatBRL(valor)} registrada!`);
+                if (isCredito && fatInfo.virouMes) {
+                    const [aF, mF] = fatInfo.dataFatura.split('-');
+                    showToast(`Compra após fechamento (dia ${cartaoConfig.diaFechamento}): lançada na fatura de ${mF}/${aF} (${formatBRL(valor)})!`, 'alerta');
+                } else {
+                    showToast(isCredito ? `Lançado na Fatura do Cartão (${formatBRL(valor)})!` : `Despesa de ${formatBRL(valor)} registrada!`);
+                }
                 await loadAllData();
             } catch (err) {
                 showToast('Erro no lançamento expresso: ' + err.message, 'erro');
@@ -3354,6 +3409,7 @@ END $$;</pre>
                 renda_base_prevista: toNum(config.renda_base_prevista) || 1500,
                 rollover_metas: !!config.rollover_metas,
                 rollover_conhecimento: !!config.rollover_conhecimento,
+                termometro_modo: config.termometro_modo || 'real',
                 projConfig,
                 simCarreiraConfig,
                 atalhosCustom,
@@ -3691,7 +3747,7 @@ END $$;</pre>
             document.getElementById('sai-natureza').value = item.natureza || 'Fixa';
             document.getElementById('sai-pagamento').value = item.pagamento || 'Pix';
             if (!document.getElementById('sai-data').value) {
-                document.getElementById('sai-data').value = new Date().toISOString().slice(0, 10);
+                document.getElementById('sai-data').value = getLocalDateISO();
             }
             document.querySelectorAll('[data-atalho-wrap]').forEach(el => {
                 el.classList.toggle('atalho-chip-active', el.getAttribute('data-atalho-wrap') === String(id));
@@ -3836,8 +3892,8 @@ END $$;</pre>
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             const hoje = new Date();
-            const mesAtual = hoje.toISOString().slice(0, 7);
-            const dataHoje = hoje.toISOString().slice(0, 10);
+            const mesAtual = getLocalMonthISO(hoje);
+            const dataHoje = getLocalDateISO(hoje);
             document.getElementById('month-filter').value = mesAtual;
             document.getElementById('ent-data').value = dataHoje;
             document.getElementById('sai-data').value = dataHoje;
@@ -4132,24 +4188,42 @@ END $$;</pre>
         function verificarCategoriaExtra() {
             const cat = document.getElementById('ent-categoria').value;
             const isExtraCat = categoriasExtrasAuto.includes(cat);
-            document.getElementById('ent-is-extra').checked = isExtraCat;
-            document.getElementById('ent-recorrencia').value = isExtraCat ? 'Extra_50_50' : 'Mensal';
+            // Renda extra entra livre por padrão; regra 50/50 é estritamente opcional
+            document.getElementById('ent-is-extra').checked = false;
+            document.getElementById('ent-recorrencia').value = isExtraCat ? 'Extra_Livre' : 'Mensal';
             calcularPreviaDistribuicao();
         }
 
+        function sincronizarCheckboxExtraPorModalidade() {
+            const rec = document.getElementById('ent-recorrencia')?.value || 'Mensal';
+            const chk = document.getElementById('ent-is-extra');
+            if (chk) chk.checked = (rec === 'Extra_50_50');
+            calcularPreviaDistribuicao();
+        }
+
+        // Retorna true APENAS quando o usuário optou explicitamente pela regra 50/50
         function isTransacaoExtra(t) {
             if (t.tipo !== 'entrada') return false;
             if (isTransferenciaInterna(t)) return false;
-            return t.recorrencia === 'Extra_50_50' || categoriasExtrasAuto.includes(t.categoria);
+            return t.recorrencia === 'Extra_50_50';
+        }
+
+        function isRendaExtraQualquer(t) {
+            if (t.tipo !== 'entrada' || isTransferenciaInterna(t)) return false;
+            return t.recorrencia === 'Extra_50_50' || t.recorrencia === 'Extra_Livre' || categoriasExtrasAuto.includes(t.categoria);
         }
 
         function calcularPreviaDistribuicao() {
             const box = document.getElementById('ent-preview-box');
             const v = toNum(document.getElementById('ent-valor').value);
-            const isExtra = document.getElementById('ent-is-extra').checked;
+            const isExtra5050 = document.getElementById('ent-is-extra').checked;
+            const recSelect = document.getElementById('ent-recorrencia');
 
-            if (isExtra) document.getElementById('ent-recorrencia').value = 'Extra_50_50';
-            else if (document.getElementById('ent-recorrencia').value === 'Extra_50_50') document.getElementById('ent-recorrencia').value = 'Mensal';
+            if (isExtra5050) recSelect.value = 'Extra_50_50';
+            else if (recSelect.value === 'Extra_50_50') {
+                const catAtual = document.getElementById('ent-categoria')?.value || '';
+                recSelect.value = categoriasExtrasAuto.includes(catAtual) ? 'Extra_Livre' : 'Mensal';
+            }
 
             if (!v || v <= 0) return box.classList.add('hidden');
             box.classList.remove('hidden');
@@ -4161,16 +4235,22 @@ END $$;</pre>
             const fator5a = Math.pow(1 + (taxaOtimista / 100), 5);
             const fator10a = Math.pow(1 + (taxaOtimista / 100), 10);
 
-            if (isExtra) {
+            if (isExtra5050) {
                 const metadeInv = v * 0.5;
-                titulo.innerText = 'Regra Renda Extra (50/50) — Pague-se Primeiro:';
+                titulo.innerText = 'Regra Renda Extra (50/50 Opcional):';
                 container.innerHTML = `
-                    <div class="flex justify-between"><span>1º Pague-se (50% Investimentos / Reserva):</span> <strong class="text-emerald-300">${formatBRL(metadeInv)}</strong></div>
+                    <div class="flex justify-between"><span>50% Investimentos / Reserva:</span> <strong class="text-emerald-300">${formatBRL(metadeInv)}</strong></div>
                     <div class="flex justify-between"><span>50% Prazeres / Metas Livres:</span> <strong class="text-emerald-300">${formatBRL(v * 0.5)}</strong></div>
                     <div class="pt-1.5 mt-1.5 border-t border-white/10 text-[11px] text-emerald-200 flex justify-between">
                         <span>🚀 Valor futuro desses 50% (${taxaOtimista}% a.a.):</span>
                         <strong>5a: ${formatBRL(metadeInv * fator5a)} • 10a: ${formatBRL(metadeInv * fator10a)}</strong>
                     </div>
+                `;
+            } else if (recSelect.value === 'Extra_Livre') {
+                titulo.innerText = 'Renda Extra Livre (100% Disponível no Caixa):';
+                container.innerHTML = `
+                    <div class="flex justify-between"><span>Disponível livremente em conta:</span> <strong class="text-emerald-300">${formatBRL(v)}</strong></div>
+                    <p class="text-[11px] text-slate-300 pt-1">Sem obrigação de 50% para investimento. Você decide se quita contas, reforça algum bloco ou investe o valor que quiser.</p>
                 `;
             } else {
                 titulo.innerText = `Distribuição nos 8 Blocos (${config.perc_economia}/${config.perc_demais}/${config.perc_conforto}/${config.perc_metas}/${config.perc_entretenimento}/${config.perc_conhecimento}/${config.perc_doacoes}/${config.perc_outros}):`;
@@ -4196,11 +4276,12 @@ END $$;</pre>
             const mesSelecionado = document.getElementById('month-filter').value;
             const transMes = transacoes.filter(t => t.data && t.data.startsWith(mesSelecionado));
 
-            const entradasMes = transMes.filter(t => t.tipo === 'entrada');
-            const rendaRegularLancada = entradasMes.filter(t => !isTransacaoExtra(t)).reduce((a, b) => a + toNum(b.valor), 0);
+            const entradasMes = transMes.filter(t => t.tipo === 'entrada' && !isTransferenciaInterna(t));
+            const rendaRegularLancada = entradasMes.filter(t => !isTransacaoExtra(t) && t.recorrencia !== 'Extra_Livre').reduce((a, b) => a + toNum(b.valor), 0);
             const pisoRendaBase = toNum(config.renda_base_prevista) || 1500;
             const rendaRegular = Math.max(rendaRegularLancada, pisoRendaBase);
             const rendaExtra = entradasMes.filter(t => isTransacaoExtra(t)).reduce((a, b) => a + toNum(b.valor), 0);
+            const saldoRealAtual = calcularSaldoDisponivelReal();
 
             const mapaTetos = {
                 'Custos fixos': rendaRegular * (toNum(config.perc_demais) / 100),
@@ -4222,6 +4303,18 @@ END $$;</pre>
             const percProj = tetoBloco > 0 ? Math.round((projecaoBloco / tetoBloco) * 100) : 100;
 
             box.classList.remove('hidden');
+            const alertaSaldoReal = valorNovo > saldoRealAtual
+                ? `<p class="text-[11px] font-bold text-crimson pt-1 border-t border-red-200/70">⚠️ Atenção ao caixa real: este valor (${formatBRL(valorNovo)}) supera seu saldo atual em conta (${formatBRL(saldoRealAtual)}).</p>`
+                : '';
+
+            if (valorNovo > saldoRealAtual && percProj <= 100) {
+                box.className = 'rounded-2xl p-3.5 text-xs space-y-1 border bg-red-50 border-red-300 text-red-900 alert-pulse';
+                box.innerHTML = `
+                    <p class="font-bold">🔴 Saldo Real em Conta Insuficiente!</p>
+                    <p>Embora o bloco <strong>${blocoEscolhido}</strong> ainda esteja em ${percProj}% do orçamento previsto, este gasto de <strong>${formatBRL(valorNovo)}</strong> ultrapassa seu saldo real atual em conta (<strong>${formatBRL(saldoRealAtual)}</strong>).</p>
+                `;
+                return;
+            }
 
             if (percProj > 100) {
                 box.className = 'rounded-2xl p-3.5 text-xs space-y-1 border bg-red-50 border-red-300 text-red-900 alert-pulse';
@@ -4251,7 +4344,7 @@ END $$;</pre>
         };
 
         function calcularAportesCombinadosNoMes(mesSelecionado) {
-            const hojeMesISO = new Date().toISOString().slice(0, 7);
+            const hojeMesISO = getLocalMonthISO();
 
             // 1. Aportes na Reserva de Emergência no mês (excluindo registros técnicos de 'Investimento:' e 'Sonho:')
             const aportesReservaMes = reservaMovs
@@ -4303,9 +4396,19 @@ END $$;</pre>
             };
         }
 
+        function alternarModoTermometro(modo) {
+            config.termometro_modo = (modo === 'estimado') ? 'estimado' : 'real';
+            persistirConfiguracoes();
+            atualizarInterfaceCompleta();
+            showToast(config.termometro_modo === 'real'
+                ? 'Termômetro calibrado pelo Saldo Real em Conta!'
+                : 'Termômetro calibrado pelo Orçamento Previsto (8 Blocos).');
+        }
+
         function renderizarAlertasComportamentais(params) {
             const {
-                mesSelecionado, rendaRegularMes, usandoRendaPadrao1500, rendaExtraMes = 0, entradasMesTotal,
+                mesSelecionado, rendaRegularMes, usandoRendaPadrao1500, rendaExtraMes = 0, rendaExtraLivreMes = 0, entradasMesTotal,
+                saldoDisponivel = 0, saidasPagasMes = 0, totalPendentesMes = 0,
                 rolloverMetas = 0, rolloverConhecimento = 0,
                 saidasMesLista, saidasMesTotal, metaEcoTotal,
                 gastoCustosFixos, metaDemTotal,
@@ -4396,7 +4499,7 @@ END $$;</pre>
             }
 
             const hoje = new Date();
-            const mesAtualISO = hoje.toISOString().slice(0, 7);
+            const mesAtualISO = getLocalMonthISO(hoje);
             const [anoSel, mesSel] = mesSelecionado.split('-').map(Number);
             const diasNoMes = new Date(anoSel, mesSel, 0).getDate();
             const diaCorreto = mesSelecionado === mesAtualISO ? hoje.getDate() : (mesSelecionado < mesAtualISO ? diasNoMes : 1);
@@ -4404,10 +4507,16 @@ END $$;</pre>
 
             document.getElementById('ritmo-tempo-label').innerText = `Dia ${diaCorreto}/${diasNoMes} (${percTempoDecorrido}% do mês)`;
 
-            // Orçamento de gastos compreende os 7 blocos de despesa (90% da renda base = R$ 1.350 em R$ 1.500 + 50% de renda extra)
-            const orcamentoGastoMaximo = metaDemTotal + metaConfortoTotal + metaMetasTotal + metaEntTotal + metaConhecimentoTotal + metaDoaTotal + metaOutrosTotal;
-            const usandoOrcamentoRef = usandoRendaPadrao1500;
-            const percOrcamentoConsumido = orcamentoGastoMaximo > 0 ? Math.round((saidasMesTotal / orcamentoGastoMaximo) * 100) : 0;
+            const modoTermometro = config.termometro_modo || 'real';
+            const orcamentoPrevistoBlocos = metaDemTotal + metaConfortoTotal + metaMetasTotal + metaEntTotal + metaConhecimentoTotal + metaDoaTotal + metaOutrosTotal;
+            // Capacidade real do mês = dinheiro que ainda há em conta + o que já saiu pago neste mês
+            const caixaRealCapacidadeMes = Math.max(0, saldoDisponivel + saidasPagasMes);
+            const orcamentoGastoMaximo = modoTermometro === 'real' ? caixaRealCapacidadeMes : orcamentoPrevistoBlocos;
+            const usandoOrcamentoRef = modoTermometro === 'estimado' && usandoRendaPadrao1500;
+            const semSaldoReal = modoTermometro === 'real' && caixaRealCapacidadeMes <= 0;
+            const percOrcamentoConsumido = orcamentoGastoMaximo > 0
+                ? Math.round((saidasMesTotal / orcamentoGastoMaximo) * 100)
+                : (saidasMesTotal > 0 ? 120 : 0);
             const headerBadge = document.getElementById('header-burn-badge');
 
             // Avaliação de Saúde Individual das 8 Categorias (Verde, Amarelo e Vermelho)
@@ -4460,11 +4569,11 @@ END $$;</pre>
             const economiaProjetadaFimMes = Math.max(0, orcamentoGastoMaximo - projecaoFimMes);
             const valorSugeridoAporteExtra = Math.max(50, Math.round(economiaPotencialHoje > 25 ? economiaPotencialHoje : (economiaProjetadaFimMes * 0.4)));
 
-            // Termômetro mede exclusivamente o ritmo global do mês (gasto total vs. tempo decorrido)
+            // Termômetro mede o ritmo real do mês (considerando saldo real em conta quando no modo 'real')
             let estadoTermometro = 'verde';
-            if (percOrcamentoConsumido > 100 || deltaRitmo > 15) {
+            if ((modoTermometro === 'real' && (saldoDisponivel < 0 || (semSaldoReal && saidasMesTotal > 0))) || percOrcamentoConsumido > 100 || deltaRitmo > 15) {
                 estadoTermometro = 'vermelho';
-            } else if (deltaRitmo >= -3) {
+            } else if ((semSaldoReal && saidasMesTotal === 0) || deltaRitmo >= -3) {
                 estadoTermometro = 'laranja';
             } else {
                 estadoTermometro = 'verde';
@@ -4484,6 +4593,12 @@ END $$;</pre>
 
             renderizarTermometroGastos({
                 estado: estadoTermometro,
+                modoTermometro,
+                saldoDisponivel,
+                saidasPagasMes,
+                totalPendentesMes,
+                semSaldoReal,
+                orcamentoPrevistoBlocos,
                 diaCorreto,
                 diasNoMes,
                 diasRestantesMes,
@@ -4553,7 +4668,8 @@ END $$;</pre>
             if (!card) return;
 
             const {
-                estado, diaCorreto, diasNoMes, diasRestantesMes,
+                estado, modoTermometro = 'real', saldoDisponivel = 0, saidasPagasMes = 0, totalPendentesMes = 0, semSaldoReal = false,
+                diaCorreto, diasNoMes, diasRestantesMes,
                 percTempoDecorrido, percOrcamentoConsumido, deltaRitmo,
                 saidasMesTotal, orcamentoGastoMaximo, usandoOrcamentoRef,
                 rendaRegularMes = 1500, rendaExtraMes = 0, rolloverTotal = 0,
@@ -4564,20 +4680,27 @@ END $$;</pre>
                 metaEcoTotal = 150, faltaPagarSe = 0, metaInvestimentoQuitada = false
             } = dados;
 
-            // Posição visual do mercúrio no termômetro artístico (0% a 100%)
-            const posPont = Math.max(6, Math.min(96, Math.round(50 + (deltaRitmo * 1.35))));
+            // Posição visual do mercúrio (6% a 96%) e ponteiro clamped (16% a 84%) p/ nunca cortar no celular 360px
+            const posMerc = Math.max(6, Math.min(96, Math.round(50 + (deltaRitmo * 1.35))));
+            const posPont = Math.max(16, Math.min(84, posMerc));
             const posTempo = Math.max(4, Math.min(96, percTempoDecorrido));
             const posGasto = Math.max(4, Math.min(100, percOrcamentoConsumido));
+            const rotuloBaseTermometro = modoTermometro === 'real' ? 'Saldo Real em Conta' : 'Previsão (8 Blocos)';
 
             const diasAteZerar = gastoDiarioMedio > 0 ? Math.max(0, Math.floor((orcamentoGastoMaximo - saidasMesTotal) / gastoDiarioMedio)) : diasRestantesMes;
             const diaEstouro = Math.min(diasNoMes, diaCorreto + diasAteZerar);
             const excessoAcimaDoEsperado = Math.max(0, saidasMesTotal - gastoEsperadoHoje);
 
-            // Rótulo transparente da composição do teto de gastos (base + extra + rollover)
+            // Rótulo transparente da composição da base do termômetro
             const partesComposicaoTeto = [];
-            if (usandoOrcamentoRef) partesComposicaoTeto.push(`base ${formatBRL(rendaRegularMes)}`);
-            if (rendaExtraMes > 0) partesComposicaoTeto.push(`+50% extra`);
-            if (rolloverTotal > 0) partesComposicaoTeto.push(`+rollover ${formatBRL(rolloverTotal)}`);
+            if (modoTermometro === 'real') {
+                partesComposicaoTeto.push(`saldo atual ${formatBRL(saldoDisponivel)}`);
+                if (saidasPagasMes > 0) partesComposicaoTeto.push(`+ ${formatBRL(saidasPagasMes)} já pagos`);
+            } else {
+                if (usandoOrcamentoRef) partesComposicaoTeto.push(`base ${formatBRL(rendaRegularMes)}`);
+                if (rendaExtraMes > 0) partesComposicaoTeto.push(`+50% extra`);
+                if (rolloverTotal > 0) partesComposicaoTeto.push(`+rollover ${formatBRL(rolloverTotal)}`);
+            }
             const detalheTetoTexto = partesComposicaoTeto.length > 0 ? ` — ${partesComposicaoTeto.join(' ')}` : '';
 
             // Contagem de saúde das 8 categorias (separada do ritmo global)
@@ -4726,6 +4849,22 @@ END $$;</pre>
                 };
             }
 
+            if (modoTermometro === 'real') {
+                tema.motivoDiagnostico = tema.motivoDiagnostico
+                    .replaceAll('da previsão de gastos', 'do saldo real disponível no mês')
+                    .replaceAll('da previsão utilizada', 'do saldo real disponível utilizado');
+                if (semSaldoReal && saidasMesTotal === 0) {
+                    tema.sinalTexto = 'AGUARDANDO SALDO REAL EM CONTA';
+                    tema.titulo = 'Saldo Real Zerado: Lance uma Entrada ou Concilie sua Conta';
+                    tema.rotuloTemp = 'Sem Saldo';
+                    tema.motivoDiagnostico = `O termômetro está calibrado pelo seu <strong class="text-amber-600">Saldo Real em Conta</strong> (atualmente <strong>R$ 0,00</strong>). Lance uma receita ou clique em <strong>Conciliar</strong> no topo para medir seu ritmo real sobre o dinheiro que você efetivamente tem.`;
+                } else if (semSaldoReal && saidasMesTotal > 0) {
+                    tema.sinalTexto = 'SINAL VERMELHO • GASTO SEM SALDO EM CONTA';
+                    tema.titulo = 'Alerta Crítico: Despesas Registradas Sem Saldo Real em Conta';
+                    tema.motivoDiagnostico = `Você registrou <strong class="text-crimson">${formatBRL(saidasMesTotal)}</strong> em saídas no mês, mas seu <strong>Saldo Real em Conta</strong> está em <strong class="text-crimson">${formatBRL(saldoDisponivel)}</strong>. Concilie seu saldo real ou pause novos gastos imediatamente.`;
+                }
+            }
+
             const percFixosComprometido = metaDemTotal > 0 ? Math.round((gastosNaturezaFixaMes / metaDemTotal) * 100) : 0;
 
             card.className = `rounded-3xl p-5 md:p-6 card-shadow border-2 transition-all duration-300 ${tema.cardBorder}`;
@@ -4739,8 +4878,12 @@ END $$;</pre>
                             ${tema.sinalTexto}
                         </span>
                         <span class="text-xs font-bold text-slate-500 bg-white/80 border border-slate-200 px-2.5 py-1 rounded-full">
-                            Dia ${diaCorreto}/${diasNoMes} • ${percTempoDecorrido}% do mês vs ${percOrcamentoConsumido}% orçado
+                            Dia ${diaCorreto}/${diasNoMes} • ${percTempoDecorrido}% do mês vs ${percOrcamentoConsumido}% (${rotuloBaseTermometro})
                         </span>
+                        <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200/80 text-[11px] font-bold">
+                            <button type="button" onclick="alternarModoTermometro('real')" class="px-2.5 py-1 rounded-lg transition ${modoTermometro === 'real' ? 'bg-white text-forest shadow-sm' : 'text-slate-500 hover:text-slate-700'}">💰 Saldo Real</button>
+                            <button type="button" onclick="alternarModoTermometro('estimado')" class="px-2.5 py-1 rounded-lg transition ${modoTermometro === 'estimado' ? 'bg-white text-forest shadow-sm' : 'text-slate-500 hover:text-slate-700'}">📊 Previsto</button>
+                        </div>
                     </div>
 
                     <!-- Semáforo de 3 Luzes + Temperatura -->
@@ -4778,7 +4921,7 @@ END $$;</pre>
 
                             <div class="relative flex-1 h-7 bg-slate-900 rounded-r-full border-4 border-l-0 border-slate-800 p-1 flex items-center shadow-inner overflow-visible">
                                 <div class="absolute inset-1 rounded-r-full opacity-35" style="background: linear-gradient(90deg, #10B981 0%, #10B981 40%, #F59E0B 45%, #F59E0B 68%, #EF4444 72%, #DC2626 100%);"></div>
-                                <div class="thermo-mercury relative h-full rounded-r-full shadow-sm" style="width: ${posPont}%; background: linear-gradient(90deg, #1B4332 0%, ${tema.corPrimaria} 100%);"></div>
+                                <div class="thermo-mercury relative h-full rounded-r-full shadow-sm" style="width: ${posMerc}%; background: linear-gradient(90deg, #1B4332 0%, ${tema.corPrimaria} 100%);"></div>
 
                                 <div class="absolute inset-0 flex justify-between px-3 items-center pointer-events-none">
                                     <span class="w-0.5 h-2 bg-white/40"></span>
@@ -4802,8 +4945,8 @@ END $$;</pre>
                         <!-- Comparativo Duplo de Barras: Gasto Realizado vs Tempo do Mês + Previsão Fixos -->
                         <div class="space-y-2.5 pt-1 border-t border-slate-100">
                             <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="font-bold text-slate-700">🔥 Gasto Realizado da Previsão</span>
+                                <div class="flex flex-wrap justify-between gap-1 text-xs mb-1">
+                                    <span class="font-bold text-slate-700">🔥 ${modoTermometro === 'real' ? 'Comprometido do Saldo Real' : 'Gasto Realizado da Previsão'}</span>
                                     <strong class="${tema.corTextoDestaque} money-val">${percOrcamentoConsumido}% (${formatBRL(saidasMesTotal)} / ${formatBRL(orcamentoGastoMaximo)})</strong>
                                 </div>
                                 <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
@@ -4812,7 +4955,7 @@ END $$;</pre>
                             </div>
 
                             <div>
-                                <div class="flex justify-between text-xs mb-1">
+                                <div class="flex flex-wrap justify-between gap-1 text-xs mb-1">
                                     <span class="font-semibold text-slate-500">⏳ Tempo Decorrido no Mês</span>
                                     <strong class="text-slate-600">${percTempoDecorrido}% (Dia ${diaCorreto} de ${diasNoMes})</strong>
                                 </div>
@@ -4947,7 +5090,7 @@ END $$;</pre>
             const valor = toNum(document.getElementById('pague-se-valor-input').value);
             const destino = document.getElementById('pague-se-destino-select').value;
             const local = document.getElementById('pague-se-local-input').value.trim();
-            const dataHoje = new Date().toISOString().slice(0, 10);
+            const dataHoje = getLocalDateISO();
 
             if (valor <= 0) return showToast('Informe um valor válido.', 'erro');
 
@@ -5058,7 +5201,7 @@ END $$;</pre>
                             payload: {
                                 tipo,
                                 valor: valParc,
-                                descricao: `${descBaseInput}${parte.sufixo} (${p + 1}/${numParcelas})`,
+                                descricao: `${descBaseInput}${parte.sufixo} (${p + 1}/${numParcelas})${fatInfoTx.virouMes && p === 0 ? ` [Compra ${fatInfoTx.dataOriginalBR}]` : ''}`,
                                 categoria: catFinal,
                                 data: somarMesesDataISO(dataBaseInput, p),
                                 recorrencia: null,
@@ -5148,7 +5291,7 @@ END $$;</pre>
 
                 document.getElementById(isEntrada ? 'form-entrada' : 'form-saida').reset();
                 document.getElementById(isEntrada ? 'ent-id' : 'sai-id').value = '';
-                document.getElementById(isEntrada ? 'ent-data' : 'sai-data').value = new Date().toISOString().slice(0, 10);
+                document.getElementById(isEntrada ? 'ent-data' : 'sai-data').value = getLocalDateISO();
                 document.getElementById(isEntrada ? 'btn-submit-entrada' : 'btn-submit-saida').innerText = isEntrada ? 'Salvar Entrada' : 'Salvar Saída';
                 document.getElementById('ent-preview-box').classList.add('hidden');
                 document.getElementById('sai-impact-warning').classList.add('hidden');
@@ -5158,9 +5301,17 @@ END $$;</pre>
                     atualizarVisibilidadeParcelas();
                 }
 
+                const recSalva = isEntrada ? (isExtraMarcado ? 'Extra_50_50' : document.getElementById('ent-recorrencia').value) : '';
                 if (isEntrada) {
-                    const valorPagueSe = isExtraMarcado ? valorBaseInput * 0.5 : valorBaseInput * (config.perc_economia / 100);
-                    showToast(`Entrada salva! Separe seu Pague-se 1º: ${formatBRL(valorPagueSe)}`, 'alerta');
+                    if (recSalva === 'Extra_Livre') {
+                        showToast(`Renda extra livre de ${formatBRL(valorBaseInput)} adicionada ao seu caixa!`);
+                    } else {
+                        const valorPagueSe = isExtraMarcado ? valorBaseInput * 0.5 : valorBaseInput * (config.perc_economia / 100);
+                        showToast(`Entrada salva! Sugestão Pague-se 1º: ${formatBRL(valorPagueSe)}`, 'alerta');
+                    }
+                } else if (fatInfoTx.virouMes) {
+                    const [aF, mF] = dataBaseInput.split('-');
+                    showToast(`Compra após fechamento (dia ${cartaoConfig.diaFechamento}): lançada na fatura de ${mF}/${aF}!`, 'alerta');
                 } else if (numParcelas > 1) {
                     showToast(`Compra parcelada em ${numParcelas}x lançada automaticamente nos próximos meses!`);
                 } else if (splitAtivo) {
@@ -5253,6 +5404,10 @@ END $$;</pre>
                 saldo_atual: saldoAtual > 0 ? saldoAtual : valorAplicado
             };
 
+            const ativoAnterior = id ? investimentos.find(i => String(i.id) === String(id)) : null;
+            const nomeAntigoMirror = ativoAnterior ? `Investimento: ${String(ativoAnterior.nome || '').trim()}` : '';
+            const nomeNovoMirror = `Investimento: ${payload.nome}`;
+
             try {
                 if (supabaseClient) {
                     const res = id
@@ -5260,12 +5415,18 @@ END $$;</pre>
                         : await supabaseClient.from('investimentos').insert([payload]).select();
                     if (res.error) throw new Error(res.error.message);
 
+                    if (id && nomeAntigoMirror && nomeAntigoMirror.toLowerCase() !== nomeNovoMirror.toLowerCase()) {
+                        await supabaseClient.from('reserva_movimentacoes')
+                            .update({ onde_guardado: nomeNovoMirror })
+                            .eq('onde_guardado', nomeAntigoMirror);
+                    }
+
                     if (!id && descontarSaldo && payload.valor_aplicado > 0) {
-                        const hojeStr = new Date().toISOString().slice(0, 10);
+                        const hojeStr = getLocalDateISO();
                         await supabaseClient.from('reserva_movimentacoes').insert([{
                             tipo: 'aporte',
                             valor: payload.valor_aplicado,
-                            onde_guardado: `Investimento: ${payload.nome}`,
+                            onde_guardado: nomeNovoMirror,
                             data: hojeStr
                         }]);
                     }
@@ -5273,10 +5434,18 @@ END $$;</pre>
                     if (id) {
                         const idx = investimentos.findIndex(i => String(i.id) === String(id));
                         if (idx > -1) investimentos[idx] = { ...investimentos[idx], ...payload };
+                        if (nomeAntigoMirror && nomeAntigoMirror.toLowerCase() !== nomeNovoMirror.toLowerCase()) {
+                            reservaMovs.forEach(r => {
+                                if (String(r.onde_guardado || '').trim().toLowerCase() === nomeAntigoMirror.toLowerCase()) {
+                                    r.onde_guardado = nomeNovoMirror;
+                                }
+                            });
+                            safeSetStorage('mp_local_reserva', JSON.stringify(reservaMovs));
+                        }
                     } else {
                         investimentos.push({ id: crypto.randomUUID(), ...payload });
                         if (descontarSaldo && payload.valor_aplicado > 0) {
-                            reservaMovs.unshift({ id: crypto.randomUUID(), tipo: 'aporte', valor: payload.valor_aplicado, onde_guardado: `Investimento: ${payload.nome}`, data: new Date().toISOString().slice(0, 10) });
+                            reservaMovs.unshift({ id: crypto.randomUUID(), tipo: 'aporte', valor: payload.valor_aplicado, onde_guardado: `Investimento: ${payload.nome}`, data: getLocalDateISO() });
                             safeSetStorage('mp_local_reserva', JSON.stringify(reservaMovs));
                         }
                     }
@@ -5332,7 +5501,7 @@ END $$;</pre>
                             tipo: 'aporte',
                             valor: valorAporte,
                             onde_guardado: `Investimento: ${item.nome}`,
-                            data: new Date().toISOString().slice(0, 10)
+                            data: getLocalDateISO()
                         }]);
                     }
                 } else {
@@ -5345,7 +5514,7 @@ END $$;</pre>
                             tipo: 'aporte',
                             valor: valorAporte,
                             onde_guardado: `Investimento: ${item.nome}`,
-                            data: new Date().toISOString().slice(0, 10)
+                            data: getLocalDateISO()
                         });
                         safeSetStorage('mp_local_reserva', JSON.stringify(reservaMovs));
                     }
@@ -5452,23 +5621,35 @@ END $$;</pre>
             }
 
             document.getElementById('form-reserva').reset();
-            document.getElementById('res-data').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('res-data').value = getLocalDateISO();
             showToast(tipo === 'aporte' && !descontar ? 'Aporte registrado na reserva sem afetar o caixa do mês!' : 'Reserva e caixa atualizados!');
             await loadAllData();
         }
 
         async function excluirMovReserva(id) {
+            const mov = reservaMovs.find(r => String(r.id) === String(id));
+            const espelhoResgate = (mov && mov.tipo === 'resgate')
+                ? transacoes.find(t => t.tipo === 'entrada' && String(t.categoria || '').toLowerCase() === 'resgate de reserva' && Math.abs(toNum(t.valor) - toNum(mov.valor)) < 0.01 && String(t.data || '').slice(0, 10) === String(mov.data || '').slice(0, 10))
+                : null;
             const resp = await abrirDialogoCustom({
                 titulo: 'Excluir Registro da Reserva',
-                mensagem: 'Deseja excluir esta movimentação do histórico da Reserva de Emergência?',
+                mensagem: `Deseja excluir esta movimentação do histórico da Reserva de Emergência?${espelhoResgate ? ' A entrada espelho no caixa também será removida para manter o saldo correto.' : ''}`,
                 textoConfirmar: 'Sim, Excluir',
                 corConfirmar: 'bg-crimson hover:bg-red-700'
             });
             if (!resp.confirmado) return;
-            if (supabaseClient) await supabaseClient.from('reserva_movimentacoes').delete().eq('id', id);
-            else {
+            if (supabaseClient) {
+                await supabaseClient.from('reserva_movimentacoes').delete().eq('id', id);
+                if (espelhoResgate && espelhoResgate.id) {
+                    await supabaseClient.from('transacoes').delete().eq('id', espelhoResgate.id);
+                }
+            } else {
                 reservaMovs = reservaMovs.filter(r => String(r.id) !== String(id));
                 safeSetStorage('mp_local_reserva', JSON.stringify(reservaMovs));
+                if (espelhoResgate && espelhoResgate.id) {
+                    transacoes = transacoes.filter(t => String(t.id) !== String(espelhoResgate.id));
+                    safeSetStorage('mp_local_transacoes', JSON.stringify(transacoes));
+                }
             }
             showToast('Registro removido.');
             await loadAllData();
@@ -5551,12 +5732,22 @@ END $$;</pre>
                         tipo: 'aporte',
                         valor: valorAporte,
                         onde_guardado: `Sonho: ${item.titulo}`,
-                        data: new Date().toISOString().slice(0, 10)
+                        data: getLocalDateISO()
                     }]);
                 }
             } else {
                 item.valor_atual = novoValor;
                 safeSetStorage('mp_local_sonhos', JSON.stringify(sonhos));
+                if (resp.extraChecked) {
+                    reservaMovs.unshift({
+                        id: crypto.randomUUID(),
+                        tipo: 'aporte',
+                        valor: valorAporte,
+                        onde_guardado: `Sonho: ${item.titulo}`,
+                        data: getLocalDateISO()
+                    });
+                    safeSetStorage('mp_local_reserva', JSON.stringify(reservaMovs));
+                }
             }
             showToast('Aporte registrado no objetivo!');
             await loadAllData();
@@ -5582,20 +5773,21 @@ END $$;</pre>
         function atualizarInterfaceCompleta() {
             const mesSelecionado = document.getElementById('month-filter').value;
 
-            // ENGENHARIA DE CAIXA REAL: Entradas - Saídas - Aportes de Patrimônio (Reserva/Investimentos)
-            const totalEntradasGlobal = transacoes.filter(t => t.tipo === 'entrada').reduce((acc, t) => acc + toNum(t.valor), 0);
-            const totalSaidasPagasGlobal = transacoes.filter(t => t.tipo === 'saida' && !isTransacaoPendente(t)).reduce((acc, t) => acc + toNum(t.valor), 0);
-            const totalAportesReservaGlobal = reservaMovs.filter(r => r.tipo === 'aporte' && isReservaAfetaCaixa(r)).reduce((acc, r) => acc + toNum(r.valor), 0);
-            const saldoDisponivel = totalEntradasGlobal - totalSaidasPagasGlobal - totalAportesReservaGlobal;
+            // ENGENHARIA DE CAIXA REAL: Saldo Inicial Contas + Entradas - Saídas Pagas - Aportes de Patrimônio
+            const saldoDisponivel = calcularSaldoDisponivelReal();
 
             const transMes = transacoes.filter(t => t.data && String(t.data).startsWith(mesSelecionado));
             const entradasMesLista = transMes.filter(t => t.tipo === 'entrada');
             const saidasMesLista = transMes.filter(t => t.tipo === 'saida');
 
-            const rendaRegularMes = entradasMesLista.filter(t => !isTransacaoExtra(t) && !isTransferenciaInterna(t)).reduce((a, b) => a + toNum(b.valor), 0);
-            const rendaExtraMes = entradasMesLista.filter(t => isTransacaoExtra(t)).reduce((a, b) => a + toNum(b.valor), 0);
-            const entradasMesTotal = rendaRegularMes + rendaExtraMes;
+            const rendaExtra5050Mes = entradasMesLista.filter(t => isTransacaoExtra(t)).reduce((a, b) => a + toNum(b.valor), 0);
+            const rendaExtraLivreMes = entradasMesLista.filter(t => !isTransacaoExtra(t) && isRendaExtraQualquer(t)).reduce((a, b) => a + toNum(b.valor), 0);
+            const rendaRegularMes = entradasMesLista.filter(t => !isRendaExtraQualquer(t) && !isTransferenciaInterna(t)).reduce((a, b) => a + toNum(b.valor), 0);
+            const rendaExtraMes = rendaExtra5050Mes; // Apenas o que o usuário optou pela regra 50/50
+            const rendaExtraTotalExibicao = rendaExtra5050Mes + rendaExtraLivreMes;
+            const entradasMesTotal = rendaRegularMes + rendaExtraTotalExibicao;
             const saidasMesTotal = saidasMesLista.reduce((a, b) => a + toNum(b.valor), 0);
+            const saidasPagasMes = saidasMesLista.filter(s => !isTransacaoPendente(s)).reduce((a, b) => a + toNum(b.valor), 0);
             const saldoMes = entradasMesTotal - saidasMesTotal;
 
             // CORREÇÃO CRÍTICA: Separação limpa da Reserva de Emergência e soma unificada em Investimentos (Carteira + Reserva)
@@ -5619,7 +5811,7 @@ END $$;</pre>
             // Cota Diária Segura
             const [anoSel, mesSel] = mesSelecionado.split('-').map(Number);
             const hoje = new Date();
-            const mesAtualISO = hoje.toISOString().slice(0, 7);
+            const mesAtualISO = getLocalMonthISO(hoje);
             const diasNoMes = new Date(anoSel, mesSel, 0).getDate();
             const diaCorreto = mesSelecionado === mesAtualISO ? hoje.getDate() : (mesSelecionado < mesAtualISO ? diasNoMes : 1);
             const diasRestantes = Math.max(1, diasNoMes - diaCorreto + 1);
@@ -5642,7 +5834,9 @@ END $$;</pre>
             document.getElementById('ind-renda-passiva-hero').innerText = `Renda passiva (${taxaOtimistaAnual}% a.a.): ${formatBRL(rendaPassivaTotalHoje)}/mês`;
 
             document.getElementById('ind-entradas-mes').innerText = formatBRL(entradasMesTotal);
-            document.getElementById('ind-detalhe-extra').innerText = `Extra (50/50): ${formatBRL(rendaExtraMes)}`;
+            document.getElementById('ind-detalhe-extra').innerText = rendaExtra5050Mes > 0
+                ? `Extra: ${formatBRL(rendaExtraTotalExibicao)} (50/50: ${formatBRL(rendaExtra5050Mes)})`
+                : `Extra livre: ${formatBRL(rendaExtraTotalExibicao)}`;
             document.getElementById('ind-saidas-mes').innerText = formatBRL(saidasMesTotal);
             document.getElementById('ind-taxa-poupanca').innerText = `Resultado: ${formatBRL(saldoMes)}`;
             document.getElementById('ind-investido').innerText = formatBRL(totalInvestimentosComReserva);
@@ -5676,8 +5870,8 @@ END $$;</pre>
             const metaDoaTotal = rendaBaseCalculo * (toNum(config.perc_doacoes) / 100); // 7. Lei de Anha (2% = R$ 30)
             const metaOutrosTotal = rendaBaseCalculo * (toNum(config.perc_outros) / 100); // 8. Outros gastos (8% = R$ 120)
 
-            document.getElementById('plan-regular-ref').innerText = usandoRendaPadrao1500 ? `${formatBRL(1500)} (Padrão)` : formatBRL(rendaRegularMes);
-            document.getElementById('plan-extra-ref').innerText = formatBRL(rendaExtraMes);
+            document.getElementById('plan-regular-ref').innerText = usandoRendaPadrao1500 ? `${formatBRL(pisoRendaBase)} (Padrão)` : formatBRL(rendaRegularMes);
+            document.getElementById('plan-extra-ref').innerText = formatBRL(rendaExtraTotalExibicao);
 
             document.getElementById('lbl-perc-eco').innerText = `${config.perc_economia}% (${formatBRL(metaEcoBase)})`;
             document.getElementById('lbl-perc-dem').innerText = `${config.perc_demais}% Fixo`;
@@ -5764,6 +5958,8 @@ END $$;</pre>
             if (chkRM) chkRM.checked = !!config.rollover_metas;
             const chkRC = document.getElementById('cfg-rollover-conhecimento');
             if (chkRC) chkRC.checked = !!config.rollover_conhecimento;
+            const selTM = document.getElementById('cfg-termometro-modo');
+            if (selTM) selTM.value = config.termometro_modo || 'real';
 
             const badgeRM = document.getElementById('rollover-metas-badge');
             if (badgeRM) {
@@ -5779,7 +5975,8 @@ END $$;</pre>
             // Isolamento com try/catch em cada módulo para garantir que nenhum erro impeça a renderização das abas
             try {
                 renderizarAlertasComportamentais({
-                    mesSelecionado, rendaRegularMes: rendaBaseCalculo, usandoRendaPadrao1500, rendaExtraMes, entradasMesTotal,
+                    mesSelecionado, rendaRegularMes: rendaBaseCalculo, usandoRendaPadrao1500, rendaExtraMes, rendaExtraLivreMes, entradasMesTotal,
+                    saldoDisponivel, saidasPagasMes, totalPendentesMes,
                     rolloverMetas, rolloverConhecimento,
                     saidasMesLista, saidasMesTotal, metaEcoTotal,
                     gastoCustosFixos, metaDemTotal,
@@ -6569,6 +6766,53 @@ END $$;</pre>
             document.getElementById('inv-renda-passiva-hoje').innerText = `${formatBRL(rendaPassivaCarteiraMes)}/mês`;
             document.getElementById('inv-renda-passiva-anual-hoje').innerText = `Equivale a ${formatBRL(rendaPassivaCarteiraAno)}/ano (${taxaOtimista}% a.a.)`;
 
+            const invMobile = document.getElementById('lista-investimentos-mobile');
+            if (invMobile) {
+                const cardResMob = totalReserva > 0 ? `
+                    <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="font-bold text-forest text-sm">🛡️ Reserva de Emergência</p>
+                                <span class="text-[11px] text-slate-500">Liquidez Diária • ~${formatBRL(totalReserva * taxaMensalOtimista)}/mês (${taxaOtimista}%)</span>
+                            </div>
+                            <strong class="text-sm font-extrabold text-forest money-val">${formatBRL(totalReserva)}</strong>
+                        </div>
+                        <div class="flex justify-end pt-1.5 border-t border-emerald-200/70">
+                            <button onclick="switchTab('reserva')" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-forest text-xs font-bold">Gerenciar Reserva →</button>
+                        </div>
+                    </div>
+                ` : '';
+                invMobile.innerHTML = (investimentos.length === 0 && totalReserva <= 0)
+                    ? `<p class="py-6 text-center text-slate-400 text-xs">Nenhum ativo ou reserva cadastrada ainda.</p>`
+                    : cardResMob + investimentos.map(i => {
+                        const saldoAt = toNum(i.saldo_atual);
+                        const valAp = toNum(i.valor_aplicado) > 0 ? toNum(i.valor_aplicado) : saldoAt;
+                        const dif = saldoAt - valAp;
+                        const p = valAp > 0 ? ((dif / valAp) * 100).toFixed(1) : '0.0';
+                        return `
+                            <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <p class="font-bold text-slate-800 text-sm truncate">${escapeHTML(i.nome)}</p>
+                                        <span class="text-[11px] text-slate-400 block">${escapeHTML(i.classe || 'Renda Fixa')} • ${escapeHTML(i.instituicao || 'Carteira Própria')}</span>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <strong class="text-sm font-extrabold text-forest money-val block">${formatBRL(saldoAt)}</strong>
+                                        <span class="text-[10px] font-bold ${dif >= 0 ? 'text-forest' : 'text-crimson'}">${dif >= 0 ? '+' : ''}${p}% (Aplic.: ${formatBRL(valAp)})</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/60">
+                                    <button onclick="aportarInvestimentoPrompt('${i.id}')" class="px-3 py-1.5 rounded-xl bg-sage-50 border border-sage-200 text-forest text-xs font-bold">+ Aportar</button>
+                                    <div class="flex items-center gap-1.5">
+                                        <button onclick="editarInvestimento('${i.id}')" class="touch-action-btn rounded-lg bg-white border border-slate-200 text-slate-500"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                        <button onclick="excluirInvestimento('${i.id}')" class="touch-action-btn rounded-lg bg-white border border-slate-200 text-crimson"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+            }
+
             const tbody = document.getElementById('lista-investimentos-tbody');
             const linhaReservaHTML = totalReserva > 0 ? `
                 <tr class="bg-emerald-50/50 hover:bg-emerald-50 transition">
@@ -6646,7 +6890,7 @@ END $$;</pre>
                     responsive: true,
                     maintainAspectRatio: false,
                     cutout: '65%',
-                    plugins: { legend: { position: 'right', labels: { boxWidth: 12, color: ctPort.textColor, font: { size: 11 } } } }
+                    plugins: { legend: { position: window.innerWidth < 1024 ? 'bottom' : 'right', labels: { boxWidth: 12, color: ctPort.textColor, font: { size: 11 } } } }
                 }
             });
         }
@@ -6707,6 +6951,28 @@ END $$;</pre>
                     `).join('');
             }
 
+            const resMobile = document.getElementById('lista-reserva-mobile');
+            if (resMobile) {
+                resMobile.innerHTML = movsReservaPura.length === 0
+                    ? `<p class="py-6 text-center text-slate-400 text-xs">Nenhuma movimentação na reserva ainda.</p>`
+                    : movsReservaPura.map(r => {
+                        const semCaixa = r.tipo === 'aporte' && !isReservaAfetaCaixa(r);
+                        const localExibicao = escapeHTML(limparTagLocalReserva(r.onde_guardado));
+                        return `
+                            <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <p class="font-bold text-slate-800 text-sm truncate">${localExibicao}</p>
+                                    <span class="text-[11px] text-slate-400 block">${formatDataBR(r.data || r.created_at)} • ${r.tipo === 'aporte' ? (semCaixa ? 'Saldo Anterior' : 'Aporte') : 'Resgate'}</span>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <strong class="text-sm font-extrabold money-val ${r.tipo === 'aporte' ? 'text-forest' : 'text-crimson'}">${r.tipo === 'aporte' ? '+' : '-'} ${formatBRL(r.valor)}</strong>
+                                    <button onclick="excluirMovReserva('${escapeHTML(r.id)}')" class="touch-action-btn rounded-lg bg-white border border-slate-200 text-crimson"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+            }
+
             const tbody = document.getElementById('lista-reserva-tbody');
             tbody.innerHTML = movsReservaPura.length === 0
                 ? `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Nenhuma movimentação na reserva ainda.</td></tr>`
@@ -6735,7 +7001,7 @@ END $$;</pre>
         function renderizarModuloSonhos() {
             const grid = document.getElementById('sonhos-grid');
             if (sonhos.length === 0) {
-                grid.innerHTML = `<div class="col-span-2 bg-white rounded-3xl p-8 text-center text-slate-400 text-xs border border-slate-100">Cadastre aqui a meta do seu Carro (Julho/2029) ou outros sonhos para acompanhar a barra de progresso.</div>`;
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-slate-400 text-xs border border-slate-100">Cadastre aqui a meta do seu Carro (Julho/2029) ou outros sonhos para acompanhar a barra de progresso.</div>`;
                 return;
             }
 
@@ -6845,9 +7111,13 @@ END $$;</pre>
                     if (isTransferenciaInterna(t)) {
                         return `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-600">Transferência / Resgate (Neutro)</span>`;
                     }
-                    const extra = isTransacaoExtra(t);
-                    const vPagueSe = extra ? toNum(t.valor) * 0.5 : toNum(t.valor) * (config.perc_economia / 100);
-                    return extra
+                    const extra5050 = isTransacaoExtra(t);
+                    const extraLivre = !extra5050 && isRendaExtraQualquer(t);
+                    if (extraLivre) {
+                        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sage-100 text-forest">Extra Livre (100% no Caixa)</span>`;
+                    }
+                    const vPagueSe = extra5050 ? toNum(t.valor) * 0.5 : toNum(t.valor) * (config.perc_economia / 100);
+                    return extra5050
                         ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-forest">Extra 50/50 (Investir: ${formatBRL(vPagueSe)})</span>`
                         : `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 text-slate-600">Renda Base (Investir 10%: ${formatBRL(vPagueSe)})</span>`;
                 }
@@ -6876,9 +7146,9 @@ END $$;</pre>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/60">
                         <div class="flex flex-wrap items-center gap-1">${badgeDiagnostico(t)}</div>
-                        <div class="flex items-center gap-1 shrink-0">
-                            <button onclick="editarTransacao('${t.id}')" class="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-500"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                            <button onclick="excluirTransacao('${t.id}')" class="p-1.5 rounded-lg bg-white border border-slate-200 text-crimson"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="editarTransacao('${t.id}')" class="touch-action-btn rounded-lg bg-white border border-slate-200 text-slate-500"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                            <button onclick="excluirTransacao('${t.id}')" class="touch-action-btn rounded-lg bg-white border border-slate-200 text-crimson"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                         </div>
                     </div>
                 </div>
@@ -6991,7 +7261,7 @@ END $$;</pre>
                 const [anoRef, mesRef] = document.getElementById('month-filter').value.split('-').map(Number);
                 for (let i = 5; i >= 0; i--) {
                     const d = new Date(anoRef, mesRef - 1 - i, 1);
-                    const ym = d.toISOString().slice(0, 7);
+                    const ym = getLocalMonthISO(d);
                     labels.push(d.toLocaleDateString('pt-BR', { month: 'short' }));
 
                     dataEntradas.push(transacoes.filter(t => t.tipo === 'entrada' && t.data && String(t.data).startsWith(ym)).reduce((a, b) => a + toNum(b.valor), 0));
@@ -7056,7 +7326,7 @@ END $$;</pre>
                     responsive: true,
                     maintainAspectRatio: false,
                     cutout: '65%',
-                    plugins: { legend: { position: 'right', labels: { boxWidth: 10, color: ctDash.textColor, font: { size: 11 } } } }
+                    plugins: { legend: { position: window.innerWidth < 1024 ? 'bottom' : 'right', labels: { boxWidth: 10, color: ctDash.textColor, font: { size: 11 } } } }
                 }
             });
         }
@@ -7066,12 +7336,12 @@ END $$;</pre>
             const badge = document.getElementById('sankey-resumo-badge');
             if (!container) return;
 
-            const mesSelecionado = document.getElementById('month-filter')?.value || new Date().toISOString().slice(0, 7);
-            const entradas = transMes.filter(t => t.tipo === 'entrada');
+            const mesSelecionado = document.getElementById('month-filter')?.value || getLocalMonthISO();
+            const entradas = transMes.filter(t => t.tipo === 'entrada' && !isTransferenciaInterna(t));
             const saidas = transMes.filter(t => t.tipo === 'saida');
 
-            const rendaBase = entradas.filter(t => !isTransacaoExtra(t)).reduce((a, b) => a + toNum(b.valor), 0);
-            const rendaExtra = entradas.filter(t => isTransacaoExtra(t)).reduce((a, b) => a + toNum(b.valor), 0);
+            const rendaBase = entradas.filter(t => !isRendaExtraQualquer(t)).reduce((a, b) => a + toNum(b.valor), 0);
+            const rendaExtra = entradas.filter(t => isRendaExtraQualquer(t)).reduce((a, b) => a + toNum(b.valor), 0);
             const totalEntradas = rendaBase + rendaExtra;
 
             const { totalInvestidoNoMes } = calcularAportesCombinadosNoMes(mesSelecionado);
@@ -7114,7 +7384,7 @@ END $$;</pre>
 
             const fontes = [];
             if (rendaBase > 0) fontes.push({ nome: 'Renda Base', valor: rendaBase, cor: darkMode ? '#34D399' : '#1B4332' });
-            if (rendaExtra > 0) fontes.push({ nome: 'Renda Extra (50/50)', valor: rendaExtra, cor: '#059669' });
+            if (rendaExtra > 0) fontes.push({ nome: 'Renda Extra', valor: rendaExtra, cor: '#059669' });
 
             const totalFluxo = Math.max(totalEntradas, totalDestinosGastoInv);
             if (totalFluxo <= 0 || destinos.length === 0) {
@@ -7249,6 +7519,7 @@ END $$;</pre>
             config.perc_outros = outros;
             config.rollover_metas = !!document.getElementById('cfg-rollover-metas')?.checked;
             config.rollover_conhecimento = !!document.getElementById('cfg-rollover-conhecimento')?.checked;
+            config.termometro_modo = document.getElementById('cfg-termometro-modo')?.value === 'estimado' ? 'estimado' : 'real';
 
             await persistirConfiguracoes();
             closeModal('modal-planejamento');
@@ -7345,7 +7616,7 @@ END $$;</pre>
             document.getElementById('ent-recorrencia').value = 'Extra_50_50';
             document.getElementById('ent-descricao').value = qtdMes > 1 ? `${qtdMes} Plantões Extras (${formatBRL(valorUnit)} cada)` : `Plantão Extra`;
             if (!document.getElementById('ent-data').value) {
-                document.getElementById('ent-data').value = new Date().toISOString().slice(0, 10);
+                document.getElementById('ent-data').value = getLocalDateISO();
             }
             calcularPreviaDistribuicao();
             switchTab('entradas');
@@ -7476,7 +7747,10 @@ END $$;</pre>
                 perc_outros: 8,
                 renda_base_prevista: 1500,
                 meses_meta_reserva: 6,
-                custo_fixo_estimado: 0
+                custo_fixo_estimado: 0,
+                rollover_metas: true,
+                rollover_conhecimento: true,
+                termometro_modo: 'real'
             };
 
             try {
@@ -7623,7 +7897,7 @@ END $$;</pre>
             const blob = new Blob([jsonStr], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            const hojeStr = new Date().toISOString().slice(0, 10);
+            const hojeStr = getLocalDateISO();
             a.href = url;
             a.download = `meu_patrimonio_backup_${hojeStr}.json`;
             document.body.appendChild(a);
@@ -7808,7 +8082,7 @@ END $$;</pre>
 
             // Calcular sobra líquida sugerida do mês selecionado
             const transMes = transacoes.filter(t => t.data && String(t.data).startsWith(mesSelecionado));
-            const entMes = transMes.filter(t => t.tipo === 'entrada').reduce((a, b) => a + toNum(b.valor), 0);
+            const entMes = transMes.filter(t => t.tipo === 'entrada' && !isTransferenciaInterna(t)).reduce((a, b) => a + toNum(b.valor), 0);
             const saiMes = transMes.filter(t => t.tipo === 'saida').reduce((a, b) => a + toNum(b.valor), 0);
             const { totalInvestidoNoMes } = calcularAportesCombinadosNoMes(mesSelecionado);
             const sobraCaixaMes = Math.max(0, entMes - saiMes - totalInvestidoNoMes);
@@ -7857,9 +8131,17 @@ END $$;</pre>
 
             try {
                 if (supabaseClient) {
-                    const { data: inseridos, error } = await supabaseClient.from('transacoes').insert(novosLancamentos).select();
-                    if (error) throw new Error(error.message);
-                    (inseridos || []).forEach(it => {
+                    const novosComStatus = novosLancamentos.map(nl => ({
+                        ...nl,
+                        bloco_orcamento: nl.tipo === 'saida' ? identificarBlocoSaida(nl) : null,
+                        status_pagamento: nl.tipo === 'saida' ? 'pendente' : 'pago'
+                    }));
+                    let resClon = await supabaseClient.from('transacoes').insert(novosComStatus).select();
+                    if (resClon.error && /(bloco_orcamento|status_pagamento|column)/i.test(String(resClon.error.message || ''))) {
+                        resClon = await supabaseClient.from('transacoes').insert(novosLancamentos).select();
+                    }
+                    if (resClon.error) throw new Error(resClon.error.message);
+                    (resClon.data || []).forEach(it => {
                         if (it.tipo === 'saida' && it.id) definirStatusPagamentoLocal(it.id, true);
                     });
                 } else {
@@ -7899,7 +8181,7 @@ END $$;</pre>
         function abrirModalFechamentoMes() {
             const mesSelecionado = document.getElementById('month-filter').value;
             const transMes = transacoes.filter(t => t.data && String(t.data).startsWith(mesSelecionado));
-            const entradasMes = transMes.filter(t => t.tipo === 'entrada').reduce((a, b) => a + toNum(b.valor), 0);
+            const entradasMes = transMes.filter(t => t.tipo === 'entrada' && !isTransferenciaInterna(t)).reduce((a, b) => a + toNum(b.valor), 0);
             const saidasMes = transMes.filter(t => t.tipo === 'saida').reduce((a, b) => a + toNum(b.valor), 0);
             const pisoRendaBase = toNum(config.renda_base_prevista) || 1500;
             const rendaRef = Math.max(entradasMes, pisoRendaBase);

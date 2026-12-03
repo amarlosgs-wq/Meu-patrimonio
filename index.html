@@ -282,7 +282,7 @@
                     <i data-lucide="settings" class="w-4 h-4"></i>
                 </button>
 
-                <button onclick="openNovaMovimentacao()" class="hero-gradient hover:opacity-95 active:scale-[0.98] text-white font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl text-xs md:text-sm flex items-center gap-2 shadow-sm transition whitespace-nowrap">
+                <button onclick="openNovaMovimentacao()" class="hidden lg:flex hero-gradient hover:opacity-95 active:scale-[0.98] text-white font-semibold px-4 py-2.5 rounded-xl text-sm items-center gap-2 shadow-sm transition whitespace-nowrap">
                     <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
                     <span class="hidden sm:inline">Nova movimentação</span>
                 </button>
@@ -319,7 +319,7 @@
                         <p class="text-[11px] text-sage-200 mt-1 font-medium" id="ind-cota-diaria">
                             Cota diária segura: calculando...
                         </p>
-                        <p class="hidden text-[11px] text-amber-200 mt-1 font-semibold" id="ind-saldo-projetado"></p>
+                        <button type="button" onclick="abrirContasPendentes()" class="hidden text-left text-[11px] text-amber-200 hover:text-amber-100 underline decoration-amber-300/60 underline-offset-2 mt-1 font-semibold transition" id="ind-saldo-projetado"></button>
                         <div id="contas-saldos-strip" class="flex flex-wrap items-center gap-1.5 mt-3"></div>
                     </div>
 
@@ -715,9 +715,19 @@
         <section id="tab-entradas" class="tab-content hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-100 h-fit">
-                    <h3 class="font-bold text-slate-800 text-base mb-4 flex items-center gap-2">
+                    <h3 class="font-bold text-slate-800 text-base mb-3 flex items-center gap-2">
                         <i data-lucide="arrow-up-circle" class="w-5 h-5 text-forest"></i> Cadastrar Receita
                     </h3>
+                    <div class="mb-4 p-3 rounded-2xl bg-sage-50/70 border border-sage-200/80 space-y-2">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-forest flex items-center gap-1">
+                            <i data-lucide="zap" class="w-3.5 h-3.5 shrink-0"></i> Atalhos das 3 Bolsas (R$ 1.500/mês)
+                        </span>
+                        <div id="entradas-bolsas-checklist" class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="preencherAtalhoBolsa(700, 'Bolsa 1 (R$ 700)')" class="px-2.5 py-1.5 rounded-xl bg-white border border-sage-200 hover:bg-sage-100 text-[11px] font-bold text-forest shadow-sm transition">🎓 Bolsa 1 (R$ 700)</button>
+                            <button type="button" onclick="preencherAtalhoBolsa(500, 'Bolsa 2 (R$ 500)')" class="px-2.5 py-1.5 rounded-xl bg-white border border-sage-200 hover:bg-sage-100 text-[11px] font-bold text-forest shadow-sm transition">🎓 Bolsa 2 (R$ 500)</button>
+                            <button type="button" onclick="preencherAtalhoBolsa(300, 'Bolsa 3 (R$ 300)')" class="px-2.5 py-1.5 rounded-xl bg-white border border-sage-200 hover:bg-sage-100 text-[11px] font-bold text-forest shadow-sm transition">🎓 Bolsa 3 (R$ 300)</button>
+                        </div>
+                    </div>
                     <form id="form-entrada" onsubmit="salvarTransacao(event, 'entrada')" class="space-y-4">
                         <input type="hidden" id="ent-id">
                         
@@ -936,7 +946,7 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                 <div>
                                     <label class="block text-[10px] font-bold text-slate-500 mb-1">Valor da Parte 2 (R$)</label>
-                                    <input type="number" step="0.01" min="0.01" id="sai-split-valor2" oninput="atualizarPreviaSplit()" placeholder="0,00" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-crimson">
+                                    <input type="number" inputmode="decimal" step="0.01" min="0.01" id="sai-split-valor2" oninput="atualizarPreviaSplit()" placeholder="0,00" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-crimson">
                                 </div>
                                 <div>
                                     <label class="block text-[10px] font-bold text-slate-500 mb-1">Bloco da Parte 2</label>
@@ -1047,7 +1057,7 @@
                     </div>
 
                     <!-- Controles Rápidos da Projeção -->
-                    <div class="flex flex-wrap items-center gap-2.5 bg-slate-50 p-2.5 rounded-2xl border border-slate-200/70">
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-end gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
                         <div>
                             <label class="block text-[10px] font-bold text-slate-500 uppercase">Base Inicial</label>
                             <select id="proj-base-mode" onchange="salvarConfigProjecao(); renderizarProjecaoRentabilidade()" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-forest mt-0.5">
@@ -1064,11 +1074,11 @@
                         </div>
                         <div id="proj-aporte-fixo-wrap" class="hidden">
                             <label class="block text-[10px] font-bold text-slate-500 uppercase">Aporte Fixo (R$/mês)</label>
-                            <input type="number" id="proj-aporte-fixo-val" value="1500" min="0" step="50" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade()" class="w-28 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-forest mt-0.5">
+                            <input type="number" inputmode="decimal" id="proj-aporte-fixo-val" value="1500" min="0" step="50" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade()" class="w-28 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-forest mt-0.5">
                         </div>
                         <div>
                             <label class="block text-[10px] font-bold text-slate-500 uppercase">Taxa Otimista (% a.a.)</label>
-                            <input type="number" id="proj-taxa-otimista" value="13" min="1" max="35" step="0.5" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade()" class="w-20 bg-emerald-50 border border-emerald-300 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-forest mt-0.5">
+                            <input type="number" inputmode="decimal" id="proj-taxa-otimista" value="13" min="1" max="35" step="0.5" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade()" class="w-20 bg-emerald-50 border border-emerald-300 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-forest mt-0.5">
                         </div>
                     </div>
                 </div>
@@ -1110,19 +1120,19 @@
                         <div class="grid grid-cols-2 gap-2.5">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-600">Sua Idade Atual</label>
-                                <input type="number" id="proj-idade-atual" value="32" min="18" max="65" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade(); rodarSimulacaoCarreira()" class="w-full bg-white border border-sage-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 mt-0.5">
+                                <input type="number" inputmode="decimal" id="proj-idade-atual" value="32" min="18" max="65" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade(); rodarSimulacaoCarreira()" class="w-full bg-white border border-sage-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 mt-0.5">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-600">Idade p/ Desacelerar</label>
-                                <input type="number" id="proj-idade-alvo" value="40" min="25" max="75" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-sage-200 rounded-xl px-3 py-1.5 text-xs font-bold text-forest mt-0.5">
+                                <input type="number" inputmode="decimal" id="proj-idade-alvo" value="40" min="25" max="75" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-sage-200 rounded-xl px-3 py-1.5 text-xs font-bold text-forest mt-0.5">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-600">Renda Passiva Alvo (R$)</label>
-                                <input type="number" id="proj-renda-alvo-40" value="5000" step="500" min="1000" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade(); rodarSimulacaoCarreira()" class="w-full bg-white border border-sage-200 rounded-xl px-3 py-1.5 text-xs font-bold text-forest mt-0.5">
+                                <input type="number" inputmode="decimal" id="proj-renda-alvo-40" value="5000" step="500" min="1000" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade(); rodarSimulacaoCarreira()" class="w-full bg-white border border-sage-200 rounded-xl px-3 py-1.5 text-xs font-bold text-forest mt-0.5">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-600">Valor 1 Plantão 12h (R$)</label>
-                                <input type="number" id="proj-valor-plantao" value="1200" step="100" min="300" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-sage-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 mt-0.5">
+                                <input type="number" inputmode="decimal" id="proj-valor-plantao" value="1200" step="100" min="300" oninput="salvarConfigProjecao(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-sage-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 mt-0.5">
                             </div>
                         </div>
 
@@ -1163,11 +1173,11 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 mb-1">Valor Aplicado (R$)</label>
-                                <input type="number" step="0.01" min="0" id="inv-aplicado" required placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+                                <input type="number" inputmode="decimal" step="0.01" min="0" id="inv-aplicado" required placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 mb-1">Saldo Bruto Atual (R$)</label>
-                                <input type="number" step="0.01" min="0" id="inv-atual" required placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-forest">
+                                <input type="number" inputmode="decimal" step="0.01" min="0" id="inv-atual" required placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-forest">
                             </div>
                         </div>
                         <!-- Trava Anti-Saldo Negativo para Ativos Antigos -->
@@ -1356,11 +1366,11 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 mb-1">Valor Alvo (R$)</label>
-                                <input type="number" step="0.01" min="1" id="son-alvo" required placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
+                                <input type="number" inputmode="decimal" step="0.01" min="1" id="son-alvo" required placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 mb-1">Já Guardado (R$)</label>
-                                <input type="number" step="0.01" min="0" id="son-atual" required placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-forest">
+                                <input type="number" inputmode="decimal" step="0.01" min="0" id="son-atual" required placeholder="0,00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-forest">
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
@@ -1436,7 +1446,7 @@
                                 <span class="text-[10px] text-slate-500 block">Converte valores futuros p/ poder de compra de hoje</span>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <input type="number" id="sim-ipca-anual" value="4.0" step="0.5" min="0" max="15" title="Inflação anual estimada (IPCA %)" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira()" class="w-14 bg-white border border-sage-200 rounded-lg px-1.5 py-1 text-[11px] font-bold text-center text-slate-700">
+                                <input type="number" inputmode="decimal" id="sim-ipca-anual" value="4.0" step="0.5" min="0" max="15" title="Inflação anual estimada (IPCA %)" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira()" class="w-14 bg-white border border-sage-200 rounded-lg px-1.5 py-1 text-[11px] font-bold text-center text-slate-700">
                                 <span class="text-[10px] font-bold text-slate-500">%</span>
                                 <input type="checkbox" id="sim-descontar-ipca" onchange="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira()" class="w-4 h-4 accent-forest rounded cursor-pointer" title="Ativar desconto de inflação">
                             </div>
@@ -1452,11 +1462,11 @@
                         <div class="grid grid-cols-2 gap-2 items-end">
                             <div>
                                 <label class="text-[10px] text-slate-500 block leading-tight mb-1">Renda Atual (R$)</label>
-                                <input type="number" id="sim-renda-f1" value="1500" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                                <input type="number" inputmode="decimal" id="sim-renda-f1" value="1500" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold">
                             </div>
                             <div>
                                 <label class="text-[10px] text-slate-500 block leading-tight mb-1">Aporte Mensal (R$)</label>
-                                <input type="number" id="sim-aporte-f1" value="150" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-forest">
+                                <input type="number" inputmode="decimal" id="sim-aporte-f1" value="150" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-forest">
                             </div>
                         </div>
                         <div id="sim-dist-f1" class="pt-2 border-t border-slate-200/70 space-y-1.5"></div>
@@ -1471,11 +1481,11 @@
                         <div class="grid grid-cols-2 gap-2 items-end">
                             <div>
                                 <label class="text-[10px] text-slate-600 block leading-tight mb-1">Aporte/mês (6 meses)</label>
-                                <input type="number" id="sim-aporte-janela" value="7000" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-forest">
+                                <input type="number" inputmode="decimal" id="sim-aporte-janela" value="7000" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-forest">
                             </div>
                             <div>
                                 <label class="text-[10px] text-slate-600 block leading-tight mb-1">Carro + Casa (Jul/29)</label>
-                                <input type="number" id="sim-custo-carro" value="32000" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-red-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-crimson">
+                                <input type="number" inputmode="decimal" id="sim-custo-carro" value="32000" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-red-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-crimson">
                             </div>
                         </div>
                         <p class="text-[10px] text-slate-500">Ex: R$ 28k–35k (entrada/compra do carro) + caução moradia em Jul/2029.</p>
@@ -1491,7 +1501,7 @@
                         <div class="grid grid-cols-2 gap-2 items-end">
                             <div>
                                 <label class="text-[10px] text-slate-600 block leading-tight mb-1">Renda Médica (R$)</label>
-                                <input type="number" id="sim-renda-f2" value="10000" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-sage-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-forest">
+                                <input type="number" inputmode="decimal" id="sim-renda-f2" value="10000" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-sage-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-forest">
                             </div>
                             <div>
                                 <label class="text-[10px] text-slate-600 block leading-tight mb-1">% Aporte Mensal</label>
@@ -1516,7 +1526,7 @@
                         <div class="grid grid-cols-2 gap-2 items-end">
                             <div>
                                 <label class="text-[10px] text-slate-600 block leading-tight mb-1">Nova Renda Média (R$)</label>
-                                <input type="number" id="sim-renda-f4" value="15000" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-forest">
+                                <input type="number" inputmode="decimal" id="sim-renda-f4" value="15000" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-forest">
                             </div>
                             <div>
                                 <label class="text-[10px] text-slate-600 block leading-tight mb-1">% Aporte Pós-2031</label>
@@ -1616,15 +1626,15 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70">
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-500 uppercase">Valor de 1 Plantão / Extra (R$)</label>
-                                <input type="number" id="sim-plantao-unit" value="1200" min="50" step="50" oninput="calcularSimuladorPlantaoFuturo()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-extrabold text-forest mt-1">
+                                <input type="number" inputmode="decimal" id="sim-plantao-unit" value="1200" min="50" step="50" oninput="calcularSimuladorPlantaoFuturo()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-extrabold text-forest mt-1">
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-500 uppercase">Qtd. de Plantões Extras no Mês</label>
-                                <input type="number" id="sim-plantao-qtd" value="2" min="1" max="30" step="1" oninput="calcularSimuladorPlantaoFuturo()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-extrabold text-slate-800 mt-1">
+                                <input type="number" inputmode="decimal" id="sim-plantao-qtd" value="2" min="1" max="30" step="1" oninput="calcularSimuladorPlantaoFuturo()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-extrabold text-slate-800 mt-1">
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-500 uppercase">Rentabilidade Anual (% a.a.)</label>
-                                <input type="number" id="sim-plantao-taxa" value="13" min="1" max="30" step="0.5" oninput="calcularSimuladorPlantaoFuturo()" class="w-full bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-1.5 text-sm font-extrabold text-forest mt-1">
+                                <input type="number" inputmode="decimal" id="sim-plantao-taxa" value="13" min="1" max="30" step="0.5" oninput="calcularSimuladorPlantaoFuturo()" class="w-full bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-1.5 text-sm font-extrabold text-forest mt-1">
                             </div>
                         </div>
 
@@ -1637,20 +1647,20 @@
     </main>
 
     <!-- BARRA DE NAVEGAÇÃO INFERIOR (MOBILE - 5 ITENS + GAVETA MAIS) -->
-    <nav class="mobile-bottom-nav lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 pt-2 flex justify-around items-center z-30 shadow-lg">
-        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mobile-nav-btn mobile-nav-active flex flex-col items-center gap-0.5 text-[10px] text-slate-500">
+    <nav class="mobile-bottom-nav lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 pt-1.5 flex items-center justify-between gap-1 z-30 shadow-lg">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mobile-nav-btn mobile-nav-active flex-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-[10px] text-slate-500 rounded-xl active:bg-sage-50 transition">
             <i data-lucide="wallet" class="w-5 h-5"></i><span>Saldo</span>
         </button>
-        <button onclick="switchTab('orcamento')" data-tab="orcamento" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-[10px] text-slate-500">
+        <button onclick="switchTab('orcamento')" data-tab="orcamento" class="mobile-nav-btn flex-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-[10px] text-slate-500 rounded-xl active:bg-sage-50 transition">
             <i data-lucide="layout-grid" class="w-5 h-5"></i><span>8 Blocos</span>
         </button>
-        <button onclick="openNovaMovimentacao()" class="hero-gradient text-white rounded-2xl px-3.5 py-2 flex flex-col items-center gap-0.5 text-[10px] font-bold shadow-md -mt-3">
+        <button onclick="openNovaMovimentacao()" class="hero-gradient text-white rounded-2xl px-4 py-2 flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold shadow-md -mt-3 shrink-0 active:scale-95 transition">
             <i data-lucide="plus" class="w-5 h-5"></i><span>Lançar</span>
         </button>
-        <button onclick="switchTab('investimentos')" data-tab="investimentos" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-[10px] text-slate-500">
+        <button onclick="switchTab('investimentos')" data-tab="investimentos" class="mobile-nav-btn flex-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-[10px] text-slate-500 rounded-xl active:bg-sage-50 transition">
             <i data-lucide="trending-up" class="w-5 h-5"></i><span>Invest.</span>
         </button>
-        <button onclick="openModal('modal-mobile-more')" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-[10px] text-slate-500">
+        <button onclick="openModal('modal-mobile-more')" class="mobile-nav-btn flex-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-[10px] text-slate-500 rounded-xl active:bg-sage-50 transition">
             <i data-lucide="menu" class="w-5 h-5"></i><span>Mais</span>
         </button>
     </nav>
@@ -1735,7 +1745,7 @@
             <form onsubmit="confirmarPagueSeRapido(event)" class="space-y-3">
                 <div>
                     <label class="text-xs font-medium text-slate-600">Valor do Aporte Prioritário (R$)</label>
-                    <input type="number" step="0.01" id="pague-se-valor-input" required class="w-full bg-sage-50 border border-sage-200 rounded-xl px-3.5 py-2.5 text-base font-extrabold text-forest mt-1">
+                    <input type="number" inputmode="decimal" step="0.01" id="pague-se-valor-input" required class="w-full bg-sage-50 border border-sage-200 rounded-xl px-3.5 py-2.5 text-base font-extrabold text-forest mt-1">
                 </div>
                 <div>
                     <label class="text-xs font-medium text-slate-600">Destino do Aporte</label>
@@ -1762,40 +1772,47 @@
                 <h3 class="font-bold text-slate-800">Distribuição Financeira em 8 Blocos</h3>
                 <button onclick="closeModal('modal-planejamento')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <p class="text-xs text-slate-500">Ajuste os percentuais dos 8 blocos da sua renda base (R$ 1.500,00 padrão). A soma deve fechar em 100%.</p>
+            <p class="text-xs text-slate-500">Ajuste sua entrada mensal prevista (ex.: 3 bolsas = R$ 1.500,00) e os percentuais dos 8 blocos. A soma deve fechar em 100%.</p>
             <form onsubmit="salvarPlanejamento(event)" class="space-y-3">
+                <div class="p-3 rounded-2xl bg-sage-50/80 border border-sage-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <label for="cfg-renda-base-prevista" class="text-xs font-extrabold text-forest block">💰 Entrada Mensal Prevista Padrão (R$)</label>
+                        <span class="text-[10px] text-slate-500">Ex.: 700 + 500 + 300 = 1.500 (você também pode ajustar mês a mês no termômetro)</span>
+                    </div>
+                    <input type="number" inputmode="decimal" step="0.01" min="0" id="cfg-renda-base-prevista" required class="w-full sm:w-32 bg-white border border-sage-300 rounded-xl px-3 py-2 text-sm font-extrabold text-forest">
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="text-xs font-semibold text-forest">1. Investimentos — Fixo (%)</label>
-                        <input type="number" step="0.1" id="cfg-eco" required class="w-full bg-sage-50 border border-sage-200 rounded-xl px-3 py-2 text-sm font-bold text-forest mt-1">
+                        <input type="number" inputmode="decimal" step="0.1" id="cfg-eco" required class="w-full bg-sage-50 border border-sage-200 rounded-xl px-3 py-2 text-sm font-bold text-forest mt-1">
                     </div>
                     <div>
                         <label class="text-xs font-semibold text-slate-700">2. Custos fixos — Essencial (%)</label>
-                        <input type="number" step="0.1" id="cfg-dem" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold mt-1">
+                        <input type="number" inputmode="decimal" step="0.1" id="cfg-dem" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold mt-1">
                     </div>
                     <div>
                         <label class="text-xs font-medium text-slate-600">3. Conforto — Variado (%)</label>
-                        <input type="number" step="0.1" id="cfg-conforto" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
+                        <input type="number" inputmode="decimal" step="0.1" id="cfg-conforto" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
                     </div>
                     <div>
                         <label class="text-xs font-medium text-slate-600">4. Metas — Planejado (%)</label>
-                        <input type="number" step="0.1" id="cfg-metas" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
+                        <input type="number" inputmode="decimal" step="0.1" id="cfg-metas" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
                     </div>
                     <div>
                         <label class="text-xs font-medium text-slate-600">5. Prazeres — Variado (%)</label>
-                        <input type="number" step="0.1" id="cfg-ent" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
+                        <input type="number" inputmode="decimal" step="0.1" id="cfg-ent" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
                     </div>
                     <div>
                         <label class="text-xs font-medium text-slate-600">6. Conhecimento — Variado (%)</label>
-                        <input type="number" step="0.1" id="cfg-conhecimento" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
+                        <input type="number" inputmode="decimal" step="0.1" id="cfg-conhecimento" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
                     </div>
                     <div>
                         <label class="text-xs font-medium text-slate-600">7. Lei de Anha — Fixo (%)</label>
-                        <input type="number" step="0.1" id="cfg-doa" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
+                        <input type="number" inputmode="decimal" step="0.1" id="cfg-doa" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
                     </div>
                     <div>
                         <label class="text-xs font-medium text-slate-600">8. Outros gastos — Variado (%)</label>
-                        <input type="number" step="0.1" id="cfg-outros" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
+                        <input type="number" inputmode="decimal" step="0.1" id="cfg-outros" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm mt-1">
                     </div>
                 </div>
                 <div class="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2">
@@ -1812,8 +1829,8 @@
                 <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                     <label for="cfg-termometro-modo" class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider block">🌡️ Base de Cálculo do Termômetro</label>
                     <select id="cfg-termometro-modo" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-forest">
-                        <option value="real">Saldo Real em Conta (Entradas reais + caixa disponível)</option>
-                        <option value="estimado">Orçamento Previsto (Base estimada dos 8 blocos)</option>
+                        <option value="real">Saldo Real em Conta (Apenas o dinheiro que já está em conta)</option>
+                        <option value="estimado">Entrada Prevista do Mês (Bolsas previstas + extras − 10% inv.)</option>
                     </select>
                 </div>
                 <div class="p-3 rounded-xl bg-sage-50/80 border border-sage-200 text-[11px] text-slate-600">
@@ -2092,7 +2109,7 @@ END $$;</pre>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-[10px] font-bold text-slate-600 uppercase">Valor da Sobra a Aportar (R$)</label>
-                        <input type="number" step="0.01" min="1" id="virada-sobra-valor" class="w-full bg-white border border-emerald-300 rounded-xl px-3 py-2 text-sm font-extrabold text-forest mt-1">
+                        <input type="number" inputmode="decimal" step="0.01" min="1" id="virada-sobra-valor" class="w-full bg-white border border-emerald-300 rounded-xl px-3 py-2 text-sm font-extrabold text-forest mt-1">
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-slate-600 uppercase">Destino da Sobra</label>
@@ -2237,7 +2254,9 @@ END $$;</pre>
             custo_fixo_estimado: 0,
             rollover_metas: true,
             rollover_conhecimento: true,
-            termometro_modo: 'real'
+            termometro_modo: 'real',
+            renda_base_prevista: 1500,
+            entradas_previstas_por_mes: {}
         };
 
         let projConfig = {
@@ -2297,6 +2316,114 @@ END $$;</pre>
             const totalSaidasPagasGlobal = transacoes.filter(t => t.tipo === 'saida' && !isTransacaoPendente(t)).reduce((acc, t) => acc + toNum(t.valor), 0);
             const totalAportesReservaGlobal = reservaMovs.filter(r => r.tipo === 'aporte' && isReservaAfetaCaixa(r)).reduce((acc, r) => acc + toNum(r.valor), 0);
             return totalSaldoInicialContas + totalEntradasGlobal - totalSaidasPagasGlobal - totalAportesReservaGlobal;
+        }
+
+        function obterEntradaPrevistaMes(mesSelecionado) {
+            const mapa = (config.entradas_previstas_por_mes && typeof config.entradas_previstas_por_mes === 'object')
+                ? config.entradas_previstas_por_mes
+                : {};
+            if (mesSelecionado && mapa[mesSelecionado] !== undefined && mapa[mesSelecionado] !== null && mapa[mesSelecionado] !== '') {
+                return Math.max(0, toNum(mapa[mesSelecionado]));
+            }
+            return Math.max(0, toNum(config.renda_base_prevista) || 1500);
+        }
+
+        async function editarEntradaPrevistaMesPrompt() {
+            const mesSel = document.getElementById('month-filter')?.value || getLocalMonthISO();
+            const atual = obterEntradaPrevistaMes(mesSel);
+            const padrao = toNum(config.renda_base_prevista) || 1500;
+            const resp = await abrirDialogoCustom({
+                titulo: `Entrada Prevista (${mesSel})`,
+                mensagem: `Padrão das suas 3 bolsas: ${formatBRL(padrao)} (700 + 500 + 300). Se neste mês a entrada for menor ou maior, informe o valor esperado para ${mesSel}:`,
+                comInput: true,
+                tipoInput: 'number',
+                valorInicial: atual.toFixed(2),
+                placeholder: 'Ex: 1500 ou 1000',
+                textoConfirmar: 'Salvar Previsão do Mês'
+            });
+            if (!resp.confirmado) return;
+            const novoVal = Math.max(0, toNum(resp.valor));
+            if (!config.entradas_previstas_por_mes || typeof config.entradas_previstas_por_mes !== 'object') {
+                config.entradas_previstas_por_mes = {};
+            }
+            if (Math.abs(novoVal - padrao) < 0.01) {
+                delete config.entradas_previstas_por_mes[mesSel];
+            } else {
+                config.entradas_previstas_por_mes[mesSel] = novoVal;
+            }
+            await persistirConfiguracoes();
+            atualizarInterfaceCompleta();
+            showToast(`Entrada prevista de ${mesSel} atualizada para ${formatBRL(novoVal)}!`);
+        }
+
+        const BOLSAS_PADRAO_MES = [
+            { valor: 700, label: 'Bolsa 1', desc: 'Bolsa 1 (R$ 700)' },
+            { valor: 500, label: 'Bolsa 2', desc: 'Bolsa 2 (R$ 500)' },
+            { valor: 300, label: 'Bolsa 3', desc: 'Bolsa 3 (R$ 300)' }
+        ];
+
+        function calcularStatusBolsasMes(mesSelecionado) {
+            const entradasReg = transacoes.filter(t =>
+                t.tipo === 'entrada' &&
+                t.data && String(t.data).startsWith(mesSelecionado) &&
+                !isRendaExtraQualquer(t) &&
+                !isTransferenciaInterna(t)
+            );
+            const usadas = new Set();
+            return BOLSAS_PADRAO_MES.map(b => {
+                const idxMatch = entradasReg.findIndex((t, i) => !usadas.has(i) && (Math.abs(toNum(t.valor) - b.valor) < 0.5 || String(t.descricao || '').toLowerCase().includes(b.label.toLowerCase())));
+                if (idxMatch >= 0) usadas.add(idxMatch);
+                return { ...b, recebida: idxMatch >= 0 };
+            });
+        }
+
+        function renderizarChecklistBolsasEntradas(mesSelecionado) {
+            const el = document.getElementById('entradas-bolsas-checklist');
+            if (!el) return;
+            const status = calcularStatusBolsasMes(mesSelecionado);
+            el.innerHTML = status.map(b => b.recebida
+                ? `<span class="px-2.5 py-1.5 rounded-xl bg-emerald-100 border border-emerald-300 text-[11px] font-extrabold text-forest inline-flex items-center gap-1">✅ ${b.label} (${formatBRL(b.valor)})</span>`
+                : `<button type="button" onclick="preencherAtalhoBolsa(${b.valor}, '${b.desc}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-sage-200 hover:bg-sage-100 text-[11px] font-bold text-forest shadow-sm transition">+ ${b.label} (${formatBRL(b.valor)})</button>`
+            ).join('');
+        }
+
+        function abrirAtalhoBolsaDoDashboard(valor, desc) {
+            switchTab('entradas');
+            preencherAtalhoBolsa(valor, desc);
+            setTimeout(() => document.getElementById('ent-valor')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+        }
+
+        function abrirContasPendentes() {
+            switchTab('orcamento');
+            const sel = document.getElementById('dash-type-filter');
+            if (sel) {
+                sel.value = 'pendente';
+                filtrarLancamentosDashboard();
+            }
+            setTimeout(() => {
+                const alvo = document.getElementById('dashboard-transactions-mobile')?.offsetParent
+                    ? document.getElementById('dashboard-transactions-mobile')
+                    : document.getElementById('dashboard-transactions-list');
+                if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 120);
+        }
+
+        function preencherAtalhoBolsa(valor, descricao) {
+            document.getElementById('ent-id').value = '';
+            document.getElementById('btn-submit-entrada').innerText = 'Salvar Entrada';
+            document.getElementById('ent-valor').value = toNum(valor).toFixed(2);
+            const selCat = document.getElementById('ent-categoria');
+            if (selCat && Array.from(selCat.options).some(o => o.value === 'Bolsa/estágio')) {
+                selCat.value = 'Bolsa/estágio';
+            }
+            document.getElementById('ent-is-extra').checked = false;
+            document.getElementById('ent-recorrencia').value = 'Mensal';
+            document.getElementById('ent-descricao').value = descricao;
+            if (!document.getElementById('ent-data').value) {
+                document.getElementById('ent-data').value = getLocalDateISO();
+            }
+            calcularPreviaDistribuicao();
+            showToast(`${descricao} preenchida! Confira a data e clique em Salvar Entrada.`);
         }
 
         const CATALOGO_CATEGORIAS_SAIDA = [
@@ -2375,6 +2502,9 @@ END $$;</pre>
             if (c.rollover_metas === undefined) c.rollover_metas = true;
             if (c.rollover_conhecimento === undefined) c.rollover_conhecimento = true;
             if (c.termometro_modo !== 'real' && c.termometro_modo !== 'estimado') c.termometro_modo = 'real';
+            if (!c.entradas_previstas_por_mes || typeof c.entradas_previstas_por_mes !== 'object') {
+                c.entradas_previstas_por_mes = {};
+            }
             return c;
         }
 
@@ -2554,13 +2684,46 @@ END $$;</pre>
             });
 
             strip.innerHTML = contasBancarias.map(c => `
-                <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px] text-sage-100 font-semibold money-val">
+                <button type="button" onclick="gerenciarContaBancariaPrompt('${escapeHTML(c.id)}')" title="Toque para editar nome, saldo inicial ou remover conta" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] text-sage-100 font-semibold money-val transition">
                     ${escapeHTML(c.nome)}: <strong class="text-white">${formatBRL(saldos[c.id] || 0)}</strong>
-                </span>
+                </button>
             `).join('') + `
                 <button type="button" onclick="transferirEntreContasPrompt()" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-emerald-200 transition">⇄ Transferir</button>
                 <button type="button" onclick="adicionarContaBancariaPrompt()" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-sage-200 transition">+ Conta</button>
             `;
+        }
+
+        async function gerenciarContaBancariaPrompt(contaId) {
+            const idx = contasBancarias.findIndex(c => String(c.id) === String(contaId));
+            if (idx < 0) return;
+            const c = contasBancarias[idx];
+            const isPrincipal = idx === 0;
+            const resp = await abrirDialogoCustom({
+                titulo: `Gerenciar "${c.nome}"`,
+                mensagem: `Edite Nome e Saldo Inicial separados por vírgula (ex: ${c.nome}, 250.00).${!isPrincipal ? ' Para remover esta conta, digite EXCLUIR.' : ''}`,
+                comInput: true,
+                valorInicial: `${c.nome}, ${toNum(c.saldoInicial).toFixed(2)}`,
+                textoConfirmar: 'Salvar Alteração'
+            });
+            if (!resp.confirmado || !resp.valor) return;
+            const raw = resp.valor.trim();
+            if (!isPrincipal && raw.toUpperCase() === 'EXCLUIR') {
+                contasBancarias.splice(idx, 1);
+                safeSetStorage('mp_contas_bancarias', JSON.stringify(contasBancarias));
+                agendarSyncExtrasNuvem();
+                popularSelectsContas();
+                atualizarInterfaceCompleta();
+                return showToast(`Conta "${c.nome}" removida!`);
+            }
+            const p = raw.split(',');
+            const novoNome = (p[0] || c.nome).trim();
+            const novoSaldoIni = p[1] !== undefined ? toNum(p[1].trim()) : toNum(c.saldoInicial);
+            contasBancarias[idx] = { ...c, nome: novoNome || c.nome, saldoInicial: novoSaldoIni };
+            safeSetStorage('mp_contas_bancarias', JSON.stringify(contasBancarias));
+            agendarSyncExtrasNuvem();
+            popularSelectsContas();
+            atualizarInterfaceCompleta();
+            showToast(`Conta "${contasBancarias[idx].nome}" atualizada (saldo inicial: ${formatBRL(novoSaldoIni)})!`);
         }
 
         async function adicionarContaBancariaPrompt() {
@@ -3028,10 +3191,10 @@ END $$;</pre>
             for (const mes of mesesAnterioresComDados) {
                 const transDoMes = transacoes.filter(t => t.data && String(t.data).startsWith(mes));
                 const entReg = transDoMes
-                    .filter(t => t.tipo === 'entrada' && !isTransacaoExtra(t) && !isTransferenciaInterna(t))
+                    .filter(t => t.tipo === 'entrada' && !isRendaExtraQualquer(t) && !isTransferenciaInterna(t))
                     .reduce((a, b) => a + toNum(b.valor), 0);
-                const baseMes = Math.max(entReg, toNum(config.renda_base_prevista) || 1500);
-                const metaMes = baseMes * (toNum(percBloco) / 100);
+                if (entReg <= 0) continue; // Não inventa rollover de meses sem receita real lançada
+                const metaMes = entReg * (toNum(percBloco) / 100);
                 const gastoMes = transDoMes
                     .filter(t => t.tipo === 'saida' && identificarBlocoSaida(t) === nomeBloco)
                     .reduce((a, b) => a + toNum(b.valor), 0);
@@ -3410,6 +3573,7 @@ END $$;</pre>
                 rollover_metas: !!config.rollover_metas,
                 rollover_conhecimento: !!config.rollover_conhecimento,
                 termometro_modo: config.termometro_modo || 'real',
+                entradas_previstas_por_mes: config.entradas_previstas_por_mes || {},
                 projConfig,
                 simCarreiraConfig,
                 atalhosCustom,
@@ -3573,14 +3737,28 @@ END $$;</pre>
             return String(str || '').replace(/\s*\[Saldo Anterior\]/gi, '').trim() || 'Reserva de Emergência';
         }
 
-        function showToast(msg, tipo = 'sucesso') {
+        function showToast(msg, tipo = 'sucesso', onUndo = null) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             const bgClass = tipo === 'erro' ? 'bg-crimson' : (tipo === 'alerta' ? 'bg-amber-600' : 'hero-gradient');
             toast.className = `${bgClass} text-white px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold flex items-center justify-between gap-3 pointer-events-auto transition-all duration-300`;
-            toast.innerHTML = `<span>${escapeHTML(msg)}</span>`;
+            const span = document.createElement('span');
+            span.textContent = String(msg);
+            toast.appendChild(span);
+            if (typeof onUndo === 'function') {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = 'Desfazer';
+                btn.className = 'px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white font-extrabold text-[11px] shrink-0 transition';
+                btn.addEventListener('click', async () => {
+                    toast.remove();
+                    await onUndo();
+                });
+                toast.appendChild(btn);
+            }
             container.appendChild(toast);
-            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3800);
+            const duracao = typeof onUndo === 'function' ? 6000 : 3800;
+            setTimeout(() => { if (toast.isConnected) { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); } }, duracao);
         }
 
         // Sistema de Diálogo In-Page (Substitui prompt/confirm nativos)
@@ -3637,7 +3815,8 @@ END $$;</pre>
 
         function initDarkMode() {
             const salvo = safeGetStorage('mp_dark_mode');
-            if (salvo === 'true') {
+            const prefereEscuroSistema = salvo === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (salvo === 'true' || prefereEscuroSistema) {
                 darkMode = true;
                 document.body.classList.add('dark-mode');
             }
@@ -3904,6 +4083,19 @@ END $$;</pre>
             carregarConfigSimCarreira();
             renderizarAtalhosSaida();
             initSupabase();
+
+            let ultimoIsDesktop = window.innerWidth >= 1024;
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    const agoraIsDesktop = window.innerWidth >= 1024;
+                    if (agoraIsDesktop !== ultimoIsDesktop) {
+                        ultimoIsDesktop = agoraIsDesktop;
+                        atualizarInterfaceCompleta();
+                    }
+                }, 220);
+            });
         });
 
         function carregarConfigProjecao() {
@@ -4278,7 +4470,7 @@ END $$;</pre>
 
             const entradasMes = transMes.filter(t => t.tipo === 'entrada' && !isTransferenciaInterna(t));
             const rendaRegularLancada = entradasMes.filter(t => !isTransacaoExtra(t) && t.recorrencia !== 'Extra_Livre').reduce((a, b) => a + toNum(b.valor), 0);
-            const pisoRendaBase = toNum(config.renda_base_prevista) || 1500;
+            const pisoRendaBase = obterEntradaPrevistaMes(mesSelecionado);
             const rendaRegular = Math.max(rendaRegularLancada, pisoRendaBase);
             const rendaExtra = entradasMes.filter(t => isTransacaoExtra(t)).reduce((a, b) => a + toNum(b.valor), 0);
             const saldoRealAtual = calcularSaldoDisponivelReal();
@@ -4321,6 +4513,7 @@ END $$;</pre>
                 box.innerHTML = `
                     <p class="font-bold">🔴 Termômetro Vermelho no Bloco "${blocoEscolhido}"!</p>
                     <p>Com este gasto, o bloco <strong>${blocoEscolhido}</strong> chegará a <strong>${formatBRL(projecaoBloco)} (${percProj}% do teto de ${formatBRL(tetoBloco)})</strong>, estourando em ${formatBRL(projecaoBloco - tetoBloco)}.</p>
+                    ${alertaSaldoReal}
                 `;
             } else if (percProj >= 80) {
                 box.className = 'rounded-2xl p-3.5 text-xs space-y-1 border bg-amber-50 border-amber-300 text-amber-900';
@@ -4407,7 +4600,7 @@ END $$;</pre>
 
         function renderizarAlertasComportamentais(params) {
             const {
-                mesSelecionado, rendaRegularMes, usandoRendaPadrao1500, rendaExtraMes = 0, rendaExtraLivreMes = 0, entradasMesTotal,
+                mesSelecionado, rendaRegularMes, rendaRegularRealMes = 0, entradaPrevistaMes = 1500, usandoRendaPadrao1500, rendaExtraMes = 0, rendaExtraLivreMes = 0, entradasMesTotal,
                 saldoDisponivel = 0, saidasPagasMes = 0, totalPendentesMes = 0,
                 rolloverMetas = 0, rolloverConhecimento = 0,
                 saidasMesLista, saidasMesTotal, metaEcoTotal,
@@ -4508,7 +4701,9 @@ END $$;</pre>
             document.getElementById('ritmo-tempo-label').innerText = `Dia ${diaCorreto}/${diasNoMes} (${percTempoDecorrido}% do mês)`;
 
             const modoTermometro = config.termometro_modo || 'real';
-            const orcamentoPrevistoBlocos = metaDemTotal + metaConfortoTotal + metaMetasTotal + metaEntTotal + metaConhecimentoTotal + metaDoaTotal + metaOutrosTotal;
+            // Teto pela Entrada Prevista do Mês = (Entrada Prevista/Recebida + Extras) - Meta de Investimento (SEM somar rollover fantasma!)
+            const entradaConsideradaMes = rendaRegularMes + rendaExtraLivreMes + rendaExtraMes;
+            const orcamentoPrevistoBlocos = Math.max(0, entradaConsideradaMes - metaEcoTotal);
             // Capacidade real do mês = dinheiro que ainda há em conta + o que já saiu pago neste mês
             const caixaRealCapacidadeMes = Math.max(0, saldoDisponivel + saidasPagasMes);
             const orcamentoGastoMaximo = modoTermometro === 'real' ? caixaRealCapacidadeMes : orcamentoPrevistoBlocos;
@@ -4569,18 +4764,21 @@ END $$;</pre>
             const economiaProjetadaFimMes = Math.max(0, orcamentoGastoMaximo - projecaoFimMes);
             const valorSugeridoAporteExtra = Math.max(50, Math.round(economiaPotencialHoje > 25 ? economiaPotencialHoje : (economiaProjetadaFimMes * 0.4)));
 
-            // Termômetro mede o ritmo real do mês (considerando saldo real em conta quando no modo 'real')
+            // Faixas coerentes: folga (delta <= 0) é sempre VERDE; Laranja só acima do ritmo (+1% a +12%); Vermelho acima de +12% ou >100%
             let estadoTermometro = 'verde';
-            if ((modoTermometro === 'real' && (saldoDisponivel < 0 || (semSaldoReal && saidasMesTotal > 0))) || percOrcamentoConsumido > 100 || deltaRitmo > 15) {
+            if ((modoTermometro === 'real' && (saldoDisponivel < 0 || (semSaldoReal && saidasMesTotal > 0))) || percOrcamentoConsumido > 100 || deltaRitmo > 12) {
                 estadoTermometro = 'vermelho';
-            } else if ((semSaldoReal && saidasMesTotal === 0) || deltaRitmo >= -3) {
+            } else if ((semSaldoReal && saidasMesTotal === 0) || deltaRitmo > 0) {
                 estadoTermometro = 'laranja';
             } else {
                 estadoTermometro = 'verde';
             }
 
             const sufixoBlocosCriticos = blocosVermelhos.length > 0 ? ` • ⚠️ ${blocosVermelhos.length} bloco(s) estourado(s)` : '';
-            if (estadoTermometro === 'vermelho') {
+            if (semSaldoReal && saidasMesTotal === 0) {
+                headerBadge.innerText = `⏳ Aguardando saldo em conta (Dia ${diaCorreto}/${diasNoMes})`;
+                headerBadge.className = 'px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800';
+            } else if (estadoTermometro === 'vermelho') {
                 headerBadge.innerText = `🔴 Ritmo Acelerado (${percOrcamentoConsumido}% gasto em ${percTempoDecorrido}% do mês)${sufixoBlocosCriticos}`;
                 headerBadge.className = 'px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-red-100 text-crimson';
             } else if (estadoTermometro === 'laranja') {
@@ -4598,6 +4796,10 @@ END $$;</pre>
                 saidasPagasMes,
                 totalPendentesMes,
                 semSaldoReal,
+                rendaRegularRealMes,
+                entradaPrevistaMes,
+                entradaConsideradaMes,
+                rendaExtraLivreMes,
                 orcamentoPrevistoBlocos,
                 diaCorreto,
                 diasNoMes,
@@ -4669,6 +4871,7 @@ END $$;</pre>
 
             const {
                 estado, modoTermometro = 'real', saldoDisponivel = 0, saidasPagasMes = 0, totalPendentesMes = 0, semSaldoReal = false,
+                rendaRegularRealMes = 0, entradaPrevistaMes = 1500, entradaConsideradaMes = 1500, rendaExtraLivreMes = 0,
                 diaCorreto, diasNoMes, diasRestantesMes,
                 percTempoDecorrido, percOrcamentoConsumido, deltaRitmo,
                 saidasMesTotal, orcamentoGastoMaximo, usandoOrcamentoRef,
@@ -4680,28 +4883,32 @@ END $$;</pre>
                 metaEcoTotal = 150, faltaPagarSe = 0, metaInvestimentoQuitada = false
             } = dados;
 
+            const aguardandoSaldo = semSaldoReal && saidasMesTotal === 0;
             // Posição visual do mercúrio (6% a 96%) e ponteiro clamped (16% a 84%) p/ nunca cortar no celular 360px
-            const posMerc = Math.max(6, Math.min(96, Math.round(50 + (deltaRitmo * 1.35))));
-            const posPont = Math.max(16, Math.min(84, posMerc));
+            const posMerc = aguardandoSaldo ? 8 : Math.max(6, Math.min(96, Math.round(50 + (deltaRitmo * 1.35))));
+            const posPont = aguardandoSaldo ? 18 : Math.max(16, Math.min(84, posMerc));
+            const labelSemaforoTop = aguardandoSaldo ? 'Saldo R$ 0' : (deltaRitmo > 0 ? `+${deltaRitmo}% ritmo` : (deltaRitmo < 0 ? `${Math.abs(deltaRitmo)}% folga` : 'No ritmo'));
+            const labelPonteiro = aguardandoSaldo ? 'Aguardando' : (deltaRitmo > 0 ? `+${deltaRitmo}% rápido` : (deltaRitmo < 0 ? `${Math.abs(deltaRitmo)}% econômico` : 'No ritmo'));
+            const mesSelAtual = document.getElementById('month-filter')?.value || getLocalMonthISO();
+            const statusBolsas = calcularStatusBolsasMes(mesSelAtual);
             const posTempo = Math.max(4, Math.min(96, percTempoDecorrido));
             const posGasto = Math.max(4, Math.min(100, percOrcamentoConsumido));
-            const rotuloBaseTermometro = modoTermometro === 'real' ? 'Saldo Real em Conta' : 'Previsão (8 Blocos)';
+            const rotuloBaseTermometro = modoTermometro === 'real' ? 'Saldo Real' : 'Entrada do Mês';
 
             const diasAteZerar = gastoDiarioMedio > 0 ? Math.max(0, Math.floor((orcamentoGastoMaximo - saidasMesTotal) / gastoDiarioMedio)) : diasRestantesMes;
             const diaEstouro = Math.min(diasNoMes, diaCorreto + diasAteZerar);
             const excessoAcimaDoEsperado = Math.max(0, saidasMesTotal - gastoEsperadoHoje);
 
-            // Rótulo transparente da composição da base do termômetro
+            // Rótulo transparente da composição da base do termômetro (sem rollover fantasma)
             const partesComposicaoTeto = [];
             if (modoTermometro === 'real') {
                 partesComposicaoTeto.push(`saldo atual ${formatBRL(saldoDisponivel)}`);
                 if (saidasPagasMes > 0) partesComposicaoTeto.push(`+ ${formatBRL(saidasPagasMes)} já pagos`);
             } else {
-                if (usandoOrcamentoRef) partesComposicaoTeto.push(`base ${formatBRL(rendaRegularMes)}`);
-                if (rendaExtraMes > 0) partesComposicaoTeto.push(`+50% extra`);
-                if (rolloverTotal > 0) partesComposicaoTeto.push(`+rollover ${formatBRL(rolloverTotal)}`);
+                partesComposicaoTeto.push(`entrada ${formatBRL(entradaConsideradaMes)} − ${formatBRL(metaEcoTotal)} inv.`);
             }
             const detalheTetoTexto = partesComposicaoTeto.length > 0 ? ` — ${partesComposicaoTeto.join(' ')}` : '';
+            const faltaEntrarBolsas = Math.max(0, entradaPrevistaMes - rendaRegularRealMes);
 
             // Contagem de saúde das 8 categorias (separada do ritmo global)
             const qtdVerdes = diagnosticoOitoBlocos.filter(b => b.status === 'verde').length;
@@ -4870,32 +5077,44 @@ END $$;</pre>
             card.className = `rounded-3xl p-5 md:p-6 card-shadow border-2 transition-all duration-300 ${tema.cardBorder}`;
 
             card.innerHTML = `
-                <!-- Cabeçalho do Termômetro -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/70">
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase flex items-center gap-1.5 ${tema.sinalBadgeBg}">
-                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
-                            ${tema.sinalTexto}
+                <!-- Cabeçalho Compacto do Termômetro (2 linhas limpas no celular) -->
+                <div class="space-y-2.5 pb-4 border-b border-slate-200/70">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase inline-flex items-center gap-2 ${tema.sinalBadgeBg}">
+                            <span class="relative flex h-2.5 w-2.5 shrink-0">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-60"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+                            </span>
+                            <span>${tema.sinalTexto}</span>
                         </span>
-                        <span class="text-xs font-bold text-slate-500 bg-white/80 border border-slate-200 px-2.5 py-1 rounded-full">
-                            Dia ${diaCorreto}/${diasNoMes} • ${percTempoDecorrido}% do mês vs ${percOrcamentoConsumido}% (${rotuloBaseTermometro})
-                        </span>
-                        <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200/80 text-[11px] font-bold">
-                            <button type="button" onclick="alternarModoTermometro('real')" class="px-2.5 py-1 rounded-lg transition ${modoTermometro === 'real' ? 'bg-white text-forest shadow-sm' : 'text-slate-500 hover:text-slate-700'}">💰 Saldo Real</button>
-                            <button type="button" onclick="alternarModoTermometro('estimado')" class="px-2.5 py-1 rounded-lg transition ${modoTermometro === 'estimado' ? 'bg-white text-forest shadow-sm' : 'text-slate-500 hover:text-slate-700'}">📊 Previsto</button>
+
+                        <!-- Semáforo de 3 Luzes + Temperatura -->
+                        <div class="flex items-center gap-2.5 bg-slate-900 text-white px-3 py-1.5 rounded-2xl shadow-inner shrink-0">
+                            <div class="flex items-center gap-1.5" title="Semáforo de Ritmo: Verde (Econômico), Laranja (Atenção), Vermelho (Acelerado)">
+                                <span class="w-2.5 h-2.5 rounded-full transition-all ${estado === 'verde' ? 'bg-emerald-400 ring-4 ring-emerald-400/30 scale-110' : 'bg-emerald-950 opacity-40'}"></span>
+                                <span class="w-2.5 h-2.5 rounded-full transition-all ${estado === 'laranja' ? 'bg-amber-400 ring-4 ring-amber-400/30 scale-110' : 'bg-amber-950 opacity-40'}"></span>
+                                <span class="w-2.5 h-2.5 rounded-full transition-all ${estado === 'vermelho' ? 'bg-red-500 ring-4 ring-red-500/30 scale-110' : 'bg-red-950 opacity-40'}"></span>
+                            </div>
+                            <div class="border-l border-white/15 pl-2 text-right">
+                                <span class="text-[11px] font-extrabold tracking-tight block leading-none">${labelSemaforoTop}</span>
+                                <span class="text-[9px] text-slate-300 uppercase tracking-wider block">${tema.rotuloTemp}</span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Semáforo de 3 Luzes + Temperatura -->
-                    <div class="flex items-center gap-3 bg-slate-900 text-white px-3.5 py-1.5 rounded-2xl shadow-inner">
-                        <div class="flex items-center gap-1.5" title="Semáforo de Ritmo: Verde (Lentificado), Laranja (Atenção), Vermelho (Acelerado)">
-                            <span class="w-3 h-3 rounded-full transition-all ${estado === 'verde' ? 'bg-emerald-400 ring-4 ring-emerald-400/30 scale-110' : 'bg-emerald-950 opacity-40'}"></span>
-                            <span class="w-3 h-3 rounded-full transition-all ${estado === 'laranja' ? 'bg-amber-400 ring-4 ring-amber-400/30 scale-110' : 'bg-amber-950 opacity-40'}"></span>
-                            <span class="w-3 h-3 rounded-full transition-all ${estado === 'vermelho' ? 'bg-red-500 ring-4 ring-red-500/30 scale-110' : 'bg-red-950 opacity-40'}"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200/80 text-[11px] font-bold">
+                            <button type="button" onclick="alternarModoTermometro('real')" class="px-2.5 py-1 rounded-lg transition ${modoTermometro === 'real' ? 'bg-white text-forest shadow-sm' : 'text-slate-500 hover:text-slate-700'}">💰 Saldo Real</button>
+                            <button type="button" onclick="alternarModoTermometro('estimado')" class="px-2.5 py-1 rounded-lg transition ${modoTermometro === 'estimado' ? 'bg-white text-forest shadow-sm' : 'text-slate-500 hover:text-slate-700'}">📅 Entrada do Mês</button>
                         </div>
-                        <div class="border-l border-white/15 pl-2.5 text-right">
-                            <span class="text-[11px] font-extrabold tracking-tight block leading-none">${deltaRitmo > 0 ? '+' + deltaRitmo + '% ritmo' : (deltaRitmo < 0 ? Math.abs(deltaRitmo) + '% folga' : 'No ritmo')}</span>
-                            <span class="text-[9px] text-slate-300 uppercase tracking-wider block">${tema.rotuloTemp}</span>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[11px] font-bold text-slate-500 bg-white/80 border border-slate-200 px-2.5 py-1 rounded-full">
+                                Dia ${diaCorreto}/${diasNoMes} • ${percTempoDecorrido}% mês vs ${percOrcamentoConsumido}% (${rotuloBaseTermometro})
+                            </span>
+                            <button type="button" onclick="editarEntradaPrevistaMesPrompt()" title="Ajustar entrada prevista deste mês (ex.: se alguma bolsa for menor)" class="text-[11px] font-bold text-forest bg-sage-50 hover:bg-sage-100 border border-sage-200 px-2.5 py-1 rounded-full transition flex items-center gap-1">
+                                <i data-lucide="pencil" class="w-3 h-3"></i> Prev.: ${formatBRL(entradaPrevistaMes)}
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -4935,7 +5154,7 @@ END $$;</pre>
 
                                 <div class="thermo-pointer absolute -top-7 -translate-x-1/2 flex flex-col items-center z-20" style="left: ${posPont}%;">
                                     <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold text-white shadow-sm whitespace-nowrap" style="background-color: ${tema.corPrimaria};">
-                                        ${deltaRitmo > 0 ? '+' + deltaRitmo + '% rápido' : (deltaRitmo < 0 ? Math.abs(deltaRitmo) + '% econômico' : 'No ritmo')}
+                                        ${labelPonteiro}
                                     </span>
                                     <div class="w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent" style="border-top-color: ${tema.corPrimaria};"></div>
                                 </div>
@@ -4946,7 +5165,7 @@ END $$;</pre>
                         <div class="space-y-2.5 pt-1 border-t border-slate-100">
                             <div>
                                 <div class="flex flex-wrap justify-between gap-1 text-xs mb-1">
-                                    <span class="font-bold text-slate-700">🔥 ${modoTermometro === 'real' ? 'Comprometido do Saldo Real' : 'Gasto Realizado da Previsão'}</span>
+                                    <span class="font-bold text-slate-700">🔥 ${modoTermometro === 'real' ? 'Comprometido do Saldo Real' : 'Gasto sobre a Entrada do Mês'}</span>
                                     <strong class="${tema.corTextoDestaque} money-val">${percOrcamentoConsumido}% (${formatBRL(saidasMesTotal)} / ${formatBRL(orcamentoGastoMaximo)})</strong>
                                 </div>
                                 <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
@@ -4964,9 +5183,21 @@ END $$;</pre>
                                 </div>
                             </div>
 
-                            <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-500 font-medium">📌 Previsão de Custos Fixos (40%):</span>
-                                <strong class="text-slate-700 money-val">${formatBRL(gastosNaturezaFixaMes)} de ${formatBRL(metaDemTotal)} (${percFixosComprometido}%)</strong>
+                            <div class="pt-1.5 border-t border-slate-100 space-y-1 text-[11px]">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <span class="text-slate-500 font-medium">📌 Custos Fixos (${config.perc_demais}%):</span>
+                                    <strong class="text-slate-700 money-val">${formatBRL(gastosNaturezaFixaMes)} de ${formatBRL(metaDemTotal)} (${percFixosComprometido}%)</strong>
+                                </div>
+                                ${faltaEntrarBolsas > 0 ? `<div class="flex flex-wrap items-center justify-between gap-1 text-[10px] text-sage-600">
+                                    <span>📥 Entradas recebidas no mês:</span>
+                                    <strong class="money-val">${formatBRL(rendaRegularRealMes)} de ${formatBRL(entradaPrevistaMes)} (faltam ${formatBRL(faltaEntrarBolsas)})</strong>
+                                </div>` : ''}
+                                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                    ${statusBolsas.map(b => b.recebida
+                                        ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-forest font-bold text-[10px]">✓ ${b.label} (${formatBRL(b.valor)})</span>`
+                                        : `<button type="button" onclick="abrirAtalhoBolsaDoDashboard(${b.valor}, '${b.desc}')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-sage-100 text-slate-600 hover:text-forest font-bold text-[10px] transition">+ ${b.label} (${formatBRL(b.valor)})</button>`
+                                    ).join('')}
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -5329,20 +5560,50 @@ END $$;</pre>
         }
 
         async function excluirTransacao(id) {
+            const copia = transacoes.find(t => String(t.id) === String(id));
+            if (!copia) return;
             const resp = await abrirDialogoCustom({
                 titulo: 'Excluir Lançamento',
-                mensagem: 'Deseja realmente excluir este lançamento financeiro?',
+                mensagem: `Deseja excluir "${copia.descricao}" (${formatBRL(copia.valor)})?`,
                 textoConfirmar: 'Sim, Excluir',
                 corConfirmar: 'bg-crimson hover:bg-red-700'
             });
             if (!resp.confirmado) return;
+            const backupItem = { ...copia };
+            const backupConta = mapaContaTransacao[String(id)];
+            const backupBloco = identificarBlocoSaida(copia);
+            const backupPendente = isTransacaoPendente(copia);
+
             if (supabaseClient) await supabaseClient.from('transacoes').delete().eq('id', id);
             else {
                 transacoes = transacoes.filter(t => String(t.id) !== String(id));
                 safeSetStorage('mp_local_transacoes', JSON.stringify(transacoes));
             }
-            showToast('Lançamento removido.');
             await loadAllData();
+
+            showToast('Lançamento removido.', 'alerta', async () => {
+                if (supabaseClient) {
+                    const { id: _oldId, created_at: _c, ...payload } = backupItem;
+                    let res = await supabaseClient.from('transacoes').insert([payload]).select();
+                    if (res.error && /(bloco_orcamento|status_pagamento|column)/i.test(String(res.error.message || ''))) {
+                        const { bloco_orcamento, status_pagamento, ...cleanPayload } = payload;
+                        res = await supabaseClient.from('transacoes').insert([cleanPayload]).select();
+                    }
+                    const novoId = res.data?.[0]?.id;
+                    if (novoId) {
+                        if (backupConta) registrarContaParaTransacao(novoId, backupConta);
+                        if (backupItem.tipo === 'saida') {
+                            salvarBlocoLocalTransacao(novoId, backupBloco);
+                            definirStatusPagamentoLocal(novoId, backupPendente);
+                        }
+                    }
+                } else {
+                    transacoes.unshift(backupItem);
+                    safeSetStorage('mp_local_transacoes', JSON.stringify(transacoes));
+                }
+                showToast('Lançamento restaurado!');
+                await loadAllData();
+            });
         }
 
         function editarTransacao(id) {
@@ -5825,7 +6086,7 @@ END $$;</pre>
             if (elProjPend) {
                 if (totalPendentesMes > 0) {
                     elProjPend.classList.remove('hidden');
-                    elProjPend.innerText = `⏳ Contas pendentes no mês: ${formatBRL(totalPendentesMes)} → Saldo projetado: ${formatBRL(saldoProjetadoPosPendentes)}`;
+                    elProjPend.innerText = `⏳ Pendentes no mês: ${formatBRL(totalPendentesMes)} → Projetado: ${formatBRL(saldoProjetadoPosPendentes)} (ver pendentes →)`;
                 } else {
                     elProjPend.classList.add('hidden');
                 }
@@ -5847,8 +6108,8 @@ END $$;</pre>
             document.getElementById('ind-reserva').innerText = formatBRL(totalReserva);
 
             config = normalizarConfigOitoBlocos(config);
-            // Garante que a previsão mensal dos 8 blocos respeite o piso de R$ 1.500,00 mesmo quando a renda entra parcelada ao longo do mês
-            const pisoRendaBase = toNum(config.renda_base_prevista) || 1500;
+            // Usa a Entrada Prevista configurada para o mês (editável se uma bolsa for menor) ou a entrada real se for maior
+            const pisoRendaBase = obterEntradaPrevistaMes(mesSelecionado);
             const rendaBaseCalculo = Math.max(rendaRegularMes, pisoRendaBase);
             const usandoRendaPadrao1500 = rendaRegularMes < pisoRendaBase;
 
@@ -5960,6 +6221,8 @@ END $$;</pre>
             if (chkRC) chkRC.checked = !!config.rollover_conhecimento;
             const selTM = document.getElementById('cfg-termometro-modo');
             if (selTM) selTM.value = config.termometro_modo || 'real';
+            const inpRB = document.getElementById('cfg-renda-base-prevista');
+            if (inpRB) inpRB.value = toNum(config.renda_base_prevista) || 1500;
 
             const badgeRM = document.getElementById('rollover-metas-badge');
             if (badgeRM) {
@@ -5975,7 +6238,7 @@ END $$;</pre>
             // Isolamento com try/catch em cada módulo para garantir que nenhum erro impeça a renderização das abas
             try {
                 renderizarAlertasComportamentais({
-                    mesSelecionado, rendaRegularMes: rendaBaseCalculo, usandoRendaPadrao1500, rendaExtraMes, rendaExtraLivreMes, entradasMesTotal,
+                    mesSelecionado, rendaRegularMes: rendaBaseCalculo, rendaRegularRealMes: rendaRegularMes, entradaPrevistaMes: pisoRendaBase, usandoRendaPadrao1500, rendaExtraMes, rendaExtraLivreMes, entradasMesTotal,
                     saldoDisponivel, saidasPagasMes, totalPendentesMes,
                     rolloverMetas, rolloverConhecimento,
                     saidasMesLista, saidasMesTotal, metaEcoTotal,
@@ -5991,6 +6254,7 @@ END $$;</pre>
                 });
             } catch (e) { console.error('Erro em Alertas:', e); }
 
+            try { renderizarChecklistBolsasEntradas(mesSelecionado); } catch (e) { console.error('Erro em Bolsas:', e); }
             try { renderizarTabelas(transMes); } catch (e) { console.error('Erro em Tabelas:', e); }
             try { renderizarFaturaCartao(transMes); } catch (e) { console.error('Erro em Fatura Cartão:', e); }
             try { popularSelectsContas(); renderizarContasStripHero(); } catch (e) { console.error('Erro em Contas:', e); }
@@ -7517,6 +7781,8 @@ END $$;</pre>
             config.perc_conhecimento = conhecimento;
             config.perc_doacoes = doa;
             config.perc_outros = outros;
+            const novaRendaBase = toNum(document.getElementById('cfg-renda-base-prevista')?.value);
+            if (novaRendaBase >= 0) config.renda_base_prevista = novaRendaBase;
             config.rollover_metas = !!document.getElementById('cfg-rollover-metas')?.checked;
             config.rollover_conhecimento = !!document.getElementById('cfg-rollover-conhecimento')?.checked;
             config.termometro_modo = document.getElementById('cfg-termometro-modo')?.value === 'estimado' ? 'estimado' : 'real';
@@ -7750,7 +8016,8 @@ END $$;</pre>
                 custo_fixo_estimado: 0,
                 rollover_metas: true,
                 rollover_conhecimento: true,
-                termometro_modo: 'real'
+                termometro_modo: 'real',
+                entradas_previstas_por_mes: {}
             };
 
             try {

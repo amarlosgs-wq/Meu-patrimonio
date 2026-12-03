@@ -1393,7 +1393,8 @@
                     </form>
                 </div>
 
-                <div class="lg:col-span-2">
+                <div class="lg:col-span-2 space-y-4">
+                    <div id="sonhos-resumo-bar" class="bg-white rounded-3xl p-4 md:p-5 card-shadow border border-slate-100 space-y-3"></div>
                     <div id="sonhos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
             </div>
@@ -1419,7 +1420,7 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="bg-white rounded-3xl p-5 md:p-6 card-shadow border border-slate-100 space-y-4 h-fit">
+                <div class="order-2 lg:order-1 bg-white rounded-3xl p-5 md:p-6 card-shadow border border-slate-100 space-y-3.5 h-fit">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
                             <i data-lucide="sliders" class="w-4 h-4 text-forest"></i> Calibrar Fases e Veículo
@@ -1451,14 +1452,37 @@
                                 <input type="checkbox" id="sim-descontar-ipca" onchange="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira()" class="w-4 h-4 accent-forest rounded cursor-pointer" title="Ativar desconto de inflação">
                             </div>
                         </div>
+
+                        <div class="pt-2 border-t border-sage-200/70 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="text-[11px] font-extrabold text-forest block">Descontar IR (15% sobre lucros)</span>
+                                <span class="text-[10px] text-slate-500 block">Simula rendimento líquido pós-imposto de renda</span>
+                            </div>
+                            <input type="checkbox" id="sim-descontar-ir" onchange="salvarConfigSimCarreira(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-4 h-4 accent-forest rounded cursor-pointer shrink-0">
+                        </div>
+
+                        <div class="pt-2 border-t border-sage-200/70 grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Formatura (Janela Ouro)</label>
+                                <input type="month" id="sim-data-formatura" value="2029-01" onchange="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-sage-200 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-800">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Início Pós-Residência</label>
+                                <input type="month" id="sim-data-posres" value="2031-12" onchange="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira(); renderizarProjecaoRentabilidade()" class="w-full bg-white border border-sage-200 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-800">
+                            </div>
+                            <div class="col-span-2">
+                                <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Custo Mensal do Carro pós-compra (R$/mês • Seguro/Combustível/IPVA)</label>
+                                <input type="number" inputmode="decimal" id="sim-custo-mensal-carro" value="0" min="0" step="100" oninput="salvarConfigSimCarreira(); atualizarAporteF2(); rodarSimulacaoCarreira()" placeholder="Ex: 800" class="w-full bg-white border border-sage-200 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800">
+                            </div>
+                        </div>
                     </div>
 
                     <!-- FASE 1 -->
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
-                        <div class="flex items-center justify-between gap-1">
-                            <p class="text-xs font-bold text-slate-800">1. Fase Acadêmica (32–34a • Até Dez/28)</p>
+                    <details class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                        <summary class="flex items-center justify-between gap-1 cursor-pointer list-none select-none">
+                            <p class="text-xs font-bold text-slate-800">▸ 1. Fase Acadêmica (Atual)</p>
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200/80 text-slate-700" id="sim-f1-badge-inv">10% Inv.</span>
-                        </div>
+                        </summary>
                         <div class="grid grid-cols-2 gap-2 items-end">
                             <div>
                                 <label class="text-[10px] text-slate-500 block leading-tight mb-1">Renda Atual (R$)</label>
@@ -1470,14 +1494,14 @@
                             </div>
                         </div>
                         <div id="sim-dist-f1" class="pt-2 border-t border-slate-200/70 space-y-1.5"></div>
-                    </div>
+                    </details>
 
                     <!-- FASE 2: JANELA DE OURO -->
-                    <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
-                        <div class="flex items-center justify-between gap-1">
-                            <p class="text-xs font-bold text-forest">2. Janela de Ouro (Jan–Jun/2029 — Sem Aluguel)</p>
+                    <details class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+                        <summary class="flex items-center justify-between gap-1 cursor-pointer list-none select-none">
+                            <p class="text-xs font-bold text-forest">▸ 2. Janela de Ouro (6 meses)</p>
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-200/70 text-forest" id="sim-f2-janela-badge">70% Inv.</span>
-                        </div>
+                        </summary>
                         <div class="grid grid-cols-2 gap-2 items-end">
                             <div>
                                 <label class="text-[10px] text-slate-600 block leading-tight mb-1">Aporte/mês (6 meses)</label>
@@ -1490,14 +1514,14 @@
                         </div>
                         <p class="text-[10px] text-slate-500">Ex: R$ 28k–35k (entrada/compra do carro) + caução moradia em Jul/2029.</p>
                         <div id="sim-dist-f2-janela" class="pt-2 border-t border-emerald-200/70 space-y-1.5"></div>
-                    </div>
+                    </details>
 
                     <!-- FASE 3: GENERALISTA -->
-                    <div class="p-3.5 rounded-2xl bg-sage-50/70 border border-sage-200 space-y-2.5">
-                        <div class="flex items-center justify-between gap-1">
-                            <p class="text-xs font-bold text-forest">3. Generalista (Jul/2029 a Nov/2031 — 34–37a)</p>
+                    <details class="p-3.5 rounded-2xl bg-sage-50/70 border border-sage-200 space-y-2.5">
+                        <summary class="flex items-center justify-between gap-1 cursor-pointer list-none select-none">
+                            <p class="text-xs font-bold text-forest">▸ 3. Generalista (Pós-Carro)</p>
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sage-200/80 text-forest" id="sim-f3-badge-inv">R$ 3.000 Inv.</span>
-                        </div>
+                        </summary>
                         <div class="grid grid-cols-2 gap-2 items-end">
                             <div>
                                 <label class="text-[10px] text-slate-600 block leading-tight mb-1">Renda Médica (R$)</label>
@@ -1515,14 +1539,14 @@
                         </div>
                         <p class="text-[10px] text-slate-500">Restante p/ Viver (Moradia + Carro + Lazer + AMRA): <strong id="sim-custo-vida-f2" class="text-slate-800">R$ 7.000,00</strong>/mês.</p>
                         <div id="sim-dist-f3" class="pt-2 border-t border-sage-200/80 space-y-1.5"></div>
-                    </div>
+                    </details>
 
                     <!-- FASE 4: PÓS-RESIDÊNCIA -->
-                    <div class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-300 space-y-2.5">
-                        <div class="flex items-center justify-between gap-1">
-                            <p class="text-xs font-bold text-forest">4. Pós-Residência (Dez/2031+ — Aos 37+ anos)</p>
+                    <details class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-300 space-y-2.5">
+                        <summary class="flex items-center justify-between gap-1 cursor-pointer list-none select-none">
+                            <p class="text-xs font-bold text-forest">▸ 4. Pós-Residência</p>
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-200/80 text-forest" id="sim-f4-badge-inv">R$ 4.500 Inv.</span>
-                        </div>
+                        </summary>
                         <div class="grid grid-cols-2 gap-2 items-end">
                             <div>
                                 <label class="text-[10px] text-slate-600 block leading-tight mb-1">Nova Renda Média (R$)</label>
@@ -1540,7 +1564,7 @@
                         </div>
                         <p class="text-[10px] text-slate-500">Aporte: <strong id="sim-aporte-f4-txt" class="text-forest">R$ 4.500,00</strong>/mês • Restante p/ Viver: <strong id="sim-custo-vida-f4" class="text-slate-800">R$ 10.500,00</strong>/mês.</p>
                         <div id="sim-dist-f4" class="pt-2 border-t border-emerald-200/80 space-y-1.5"></div>
-                    </div>
+                    </details>
 
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Cenário de Rentabilidade Anual da Carteira</label>
@@ -1554,7 +1578,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-2 space-y-6">
+                <div class="order-1 lg:order-2 lg:col-span-2 space-y-6">
                     <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-100">
                         <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
                             <div>
@@ -1578,11 +1602,25 @@
                                 <h4 class="font-bold text-slate-800 text-sm mt-1">Estimativa Mensal por Categoria (O que resta além do Investimento)</h4>
                                 <p class="text-[11px] text-slate-400">Veja exatamente quanto caberá em Lazer (Prazeres), Lei de Anha (AMRA), Conforto, Custos Fixos e Metas em cada degrau da carreira</p>
                             </div>
-                            <button onclick="openModal('modal-planejamento')" class="text-xs font-bold text-forest bg-sage-50 hover:bg-sage-100 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
-                                <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Ajustar % dos 8 Blocos
-                            </button>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="abrirModalBlocosFase(3)" class="text-xs font-extrabold text-white hero-gradient hover:opacity-95 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                                    <i data-lucide="pie-chart" class="w-3.5 h-3.5"></i> Personalizar % por Fase
+                                </button>
+                                <button onclick="openModal('modal-planejamento')" class="text-xs font-bold text-forest bg-sage-50 hover:bg-sage-100 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                                    <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Ajustar % dos 8 Blocos
+                                </button>
+                            </div>
                         </div>
-                        <div class="overflow-x-auto -mx-2 px-2">
+                        <div class="lg:hidden space-y-3">
+                            <div class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold" id="sim-mobile-fase-tabs">
+                                <button type="button" onclick="selecionarFaseTabelaMobile(1)" data-fase-tab="1" class="py-1.5 rounded-lg bg-white text-forest shadow-sm transition">F1 Acad.</button>
+                                <button type="button" onclick="selecionarFaseTabelaMobile(2)" data-fase-tab="2" class="py-1.5 rounded-lg text-slate-500 transition">F2 Ouro</button>
+                                <button type="button" onclick="selecionarFaseTabelaMobile(3)" data-fase-tab="3" class="py-1.5 rounded-lg text-slate-500 transition">F3 Gener.</button>
+                                <button type="button" onclick="selecionarFaseTabelaMobile(4)" data-fase-tab="4" class="py-1.5 rounded-lg text-slate-500 transition">F4 Pós-Res</button>
+                            </div>
+                            <div id="sim-tabela-blocos-mobile" class="space-y-1.5"></div>
+                        </div>
+                        <div class="hidden lg:block overflow-x-auto -mx-2 px-2">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead>
                                     <tr class="border-b border-slate-200 text-[10px] uppercase text-slate-400">
@@ -1614,26 +1652,36 @@
                     <div class="bg-white rounded-3xl p-5 md:p-6 card-shadow border border-sage-200 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 text-forest">Regra 50/50 • Efeito Juros Compostos</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 text-forest">Divisão Livre • Efeito Juros Compostos</span>
                                 <h3 class="font-extrabold text-slate-800 text-base mt-1">Simulador: Quanto Vale Este Plantão no Futuro?</h3>
-                                <p class="text-xs text-slate-500">Veja como cada plantão ou renda extra se divide hoje (50% Lazer Livre / 50% Investido) e quanto a metade investida cresce em 5 e 10 anos</p>
+                                <p class="text-xs text-slate-500">Escolha livremente qual % do plantão/extra deseja investir e veja quanto ele cresce em 5 e 10 anos</p>
                             </div>
                             <button type="button" onclick="preencherPlantaoSimuladoNoForm()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold hero-gradient text-white shadow-sm hover:opacity-95 transition flex items-center gap-1.5 shrink-0">
                                 <i data-lucide="plus-circle" class="w-4 h-4"></i> Lançar Plantão na Conta
                             </button>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70">
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70">
                             <div>
-                                <label class="block text-[10px] font-bold text-slate-500 uppercase">Valor de 1 Plantão / Extra (R$)</label>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase">Valor 1 Plantão (R$)</label>
                                 <input type="number" inputmode="decimal" id="sim-plantao-unit" value="1200" min="50" step="50" oninput="calcularSimuladorPlantaoFuturo()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-extrabold text-forest mt-1">
                             </div>
                             <div>
-                                <label class="block text-[10px] font-bold text-slate-500 uppercase">Qtd. de Plantões Extras no Mês</label>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase">Qtd. no Mês</label>
                                 <input type="number" inputmode="decimal" id="sim-plantao-qtd" value="2" min="1" max="30" step="1" oninput="calcularSimuladorPlantaoFuturo()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-extrabold text-slate-800 mt-1">
                             </div>
                             <div>
-                                <label class="block text-[10px] font-bold text-slate-500 uppercase">Rentabilidade Anual (% a.a.)</label>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase">% Investido</label>
+                                <select id="sim-plantao-perc-inv" onchange="calcularSimuladorPlantaoFuturo()" class="w-full bg-white border border-sage-200 rounded-xl px-2.5 py-1.5 text-sm font-extrabold text-forest mt-1">
+                                    <option value="0">0% (Tudo Livre)</option>
+                                    <option value="25">25% Invest.</option>
+                                    <option value="50" selected>50% (50/50)</option>
+                                    <option value="75">75% Invest.</option>
+                                    <option value="100">100% Invest.</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase">Taxa (% a.a.)</label>
                                 <input type="number" inputmode="decimal" id="sim-plantao-taxa" value="13" min="1" max="30" step="0.5" oninput="calcularSimuladorPlantaoFuturo()" class="w-full bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-1.5 text-sm font-extrabold text-forest mt-1">
                             </div>
                         </div>
@@ -1760,6 +1808,94 @@
                 </div>
                 <button type="submit" class="w-full hero-gradient text-white font-semibold py-3 rounded-xl text-sm shadow-sm">
                     Confirmar Aporte ("Já me paguei!")
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: PERSONALIZAR % DOS 7 BLOCOS DE GASTOS POR FASE (PROJEÇÕES & FUTURO) -->
+    <div id="modal-sim-blocos-fase" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl p-5 md:p-6 max-w-lg w-full space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="flex justify-between items-center gap-2">
+                <div class="flex items-center gap-2 text-forest font-bold">
+                    <i data-lucide="pie-chart" class="w-5 h-5 shrink-0"></i>
+                    <h3>Personalizar % de Gastos por Fase</h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-sim-blocos-fase')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold" id="modal-sim-fase-tabs">
+                <button type="button" onclick="carregarFaseNoModalBlocos(1)" data-modal-fase="1" class="py-1.5 rounded-lg bg-white text-forest shadow-sm transition">F1 Acad.</button>
+                <button type="button" onclick="carregarFaseNoModalBlocos(2)" data-modal-fase="2" class="py-1.5 rounded-lg text-slate-500 transition">F2 Ouro</button>
+                <button type="button" onclick="carregarFaseNoModalBlocos(3)" data-modal-fase="3" class="py-1.5 rounded-lg text-slate-500 transition">F3 Gener.</button>
+                <button type="button" onclick="carregarFaseNoModalBlocos(4)" data-modal-fase="4" class="py-1.5 rounded-lg text-slate-500 transition">F4 Pós-Res</button>
+            </div>
+
+            <div id="modal-sim-fase-resumo" class="p-3 rounded-2xl bg-sage-50/80 border border-sage-200 text-xs space-y-1"></div>
+
+            <form onsubmit="salvarBlocosFaseModal(event)" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between text-[11px] mb-1">
+                            <label for="sim-blk-fixos" class="font-bold text-slate-700">🏠 2. Custos Fixos (%)</label>
+                            <span id="sim-blk-prev-fixos" class="font-extrabold text-forest money-val">R$ 0,00</span>
+                        </div>
+                        <input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="sim-blk-fixos" oninput="atualizarPreviaModalBlocosFase()" required class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-800">
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between text-[11px] mb-1">
+                            <label for="sim-blk-conforto" class="font-bold text-slate-700">✨ 3. Conforto (%)</label>
+                            <span id="sim-blk-prev-conforto" class="font-extrabold text-forest money-val">R$ 0,00</span>
+                        </div>
+                        <input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="sim-blk-conforto" oninput="atualizarPreviaModalBlocosFase()" required class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-800">
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between text-[11px] mb-1">
+                            <label for="sim-blk-metas" class="font-bold text-slate-700">🎯 4. Metas (%)</label>
+                            <span id="sim-blk-prev-metas" class="font-extrabold text-forest money-val">R$ 0,00</span>
+                        </div>
+                        <input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="sim-blk-metas" oninput="atualizarPreviaModalBlocosFase()" required class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-800">
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between text-[11px] mb-1">
+                            <label for="sim-blk-lazer" class="font-bold text-slate-700">🎉 5. Prazeres / Lazer (%)</label>
+                            <span id="sim-blk-prev-lazer" class="font-extrabold text-forest money-val">R$ 0,00</span>
+                        </div>
+                        <input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="sim-blk-lazer" oninput="atualizarPreviaModalBlocosFase()" required class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-800">
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between text-[11px] mb-1">
+                            <label for="sim-blk-conhec" class="font-bold text-slate-700">📚 6. Conhecimento (%)</label>
+                            <span id="sim-blk-prev-conhec" class="font-extrabold text-forest money-val">R$ 0,00</span>
+                        </div>
+                        <input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="sim-blk-conhec" oninput="atualizarPreviaModalBlocosFase()" required class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-800">
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between text-[11px] mb-1">
+                            <label for="sim-blk-anha" class="font-bold text-slate-700">⚖️ 7. Lei de Anha (%)</label>
+                            <span id="sim-blk-prev-anha" class="font-extrabold text-forest money-val">R$ 0,00</span>
+                        </div>
+                        <input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="sim-blk-anha" oninput="atualizarPreviaModalBlocosFase()" required class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-800">
+                    </div>
+                    <div class="sm:col-span-2 p-2.5 rounded-xl bg-amber-50/60 border border-amber-200/80">
+                        <div class="flex items-center justify-between text-[11px] mb-1">
+                            <label for="sim-blk-outros" class="font-bold text-amber-950">🐾 8. Outros (Pet, Saúde &amp; Imprevistos) (%)</label>
+                            <span id="sim-blk-prev-outros" class="font-extrabold text-forest money-val">R$ 0,00</span>
+                        </div>
+                        <input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="sim-blk-outros" oninput="atualizarPreviaModalBlocosFase()" required class="w-full bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-800">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                    <span id="sim-blk-soma-badge" class="font-extrabold text-forest">Soma dos 7 blocos: 100.0%</span>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="normalizarModalBlocosFasePara100()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-sage-50 text-[11px] font-bold text-forest transition">Ajustar p/ 100%</button>
+                        <button type="button" onclick="restaurarPadraoBlocosFase()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-red-50 text-[11px] font-bold text-slate-600 hover:text-crimson transition">Usar padrão do App</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full hero-gradient text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm hover:opacity-95 transition">
+                    Salvar % desta Fase
                 </button>
             </form>
         </div>
@@ -4014,7 +4150,13 @@ END $$;</pre>
                 nomeFase = 'Fase 4 (Pós-Residência)';
             }
 
-            const div = calcularDivisaoSeteBlocosFase(rendaAlvo, aporteAlvo, modoDivisao);
+            const custoMensalCarro = (numFase === 3 || numFase === 4)
+                ? Math.max(0, toNum(document.getElementById('sim-custo-mensal-carro')?.value))
+                : 0;
+            const div = calcularDivisaoSeteBlocosFase(Math.max(0, rendaAlvo - custoMensalCarro), aporteAlvo, modoDivisao, numFase);
+            if (custoMensalCarro > 0) {
+                div.custosFixos += custoMensalCarro;
+            }
             const percInv = Math.round((aporteAlvo / Math.max(1, rendaAlvo)) * 1000) / 10;
 
             const resp = await abrirDialogoCustom({
@@ -5964,6 +6106,7 @@ END $$;</pre>
 
             document.getElementById('form-sonho').reset();
             document.getElementById('son-id').value = '';
+            document.getElementById('btn-submit-sonho').innerText = 'Salvar Objetivo';
             showToast('Objetivo salvo!');
             await loadAllData();
         }
@@ -6275,8 +6418,30 @@ END $$;</pre>
         }
 
         // ==================== MOTOR DE PROJEÇÃO: CENÁRIO OTIMISTA (13% a.a.) & RENDA PASSIVA 2, 5 E 10 ANOS ====================
+        function obterDatasSimulacaoCarreira() {
+            const fmtRaw = document.getElementById('sim-data-formatura')?.value || '2029-01';
+            const posRaw = document.getElementById('sim-data-posres')?.value || '2031-12';
+            const [anoFmt, mesFmt] = fmtRaw.split('-').map(Number);
+            const [anoPos, mesPos] = posRaw.split('-').map(Number);
+            const dInicioJanela = new Date(anoFmt || 2029, (mesFmt || 1) - 1, 1);
+            const dCarro = new Date(dInicioJanela.getFullYear(), dInicioJanela.getMonth() + 6, 1);
+            const dPosRes = new Date(anoPos || 2031, (mesPos || 12) - 1, 1);
+            const ymNum = (ano, mes) => ano * 12 + mes;
+            return {
+                dInicioJanela,
+                dCarro,
+                dPosRes,
+                ymJanelaIni: ymNum(dInicioJanela.getFullYear(), dInicioJanela.getMonth() + 1),
+                ymCarro: ymNum(dCarro.getFullYear(), dCarro.getMonth() + 1),
+                ymPosRes: ymNum(dPosRes.getFullYear(), dPosRes.getMonth() + 1)
+            };
+        }
+
         function calcularEvolucaoMesAMes(capitalInicial, mesesMax, taxaAnual, usarPlano2029, aporteFixoMensal) {
-            const taxaMensal = Math.pow(1 + (taxaAnual / 100), 1 / 12) - 1;
+            const descontarIR = !!document.getElementById('sim-descontar-ir')?.checked;
+            const taxaAnualLiquida = descontarIR ? (taxaAnual * 0.85) : taxaAnual;
+            const taxaMensal = Math.pow(1 + (taxaAnualLiquida / 100), 1 / 12) - 1;
+            const datasSim = obterDatasSimulacaoCarreira();
             const aporteF1 = toNum(document.getElementById('sim-aporte-f1')?.value) || 150;
             const aporteJanelaOuro = toNum(document.getElementById('sim-aporte-janela')?.value) || 7000;
             const custoCarroMudanca = toNum(document.getElementById('sim-custo-carro')?.value) || 32000;
@@ -6311,18 +6476,19 @@ END $$;</pre>
                 const mes = d.getMonth() + 1;
                 const idadeNoMes = idadeBase + Math.floor(m / 12);
 
+                const ymAtual = ano * 12 + mes;
                 let aporteMes = aporteFixoMensal;
                 if (usarPlano2029) {
-                    if (ano < 2029) aporteMes = aporteF1;
-                    else if (ano === 2029 && mes <= 6) aporteMes = aporteJanelaOuro;
-                    else if (ano < 2031 || (ano === 2031 && mes < 12)) aporteMes = aportePosSetimoMes;
-                    else aporteMes = aportePosDez2031; // Dezembro de 2031 em diante (R$ 15k base)
+                    if (ymAtual < datasSim.ymJanelaIni) aporteMes = aporteF1;
+                    else if (ymAtual < datasSim.ymCarro) aporteMes = aporteJanelaOuro;
+                    else if (ymAtual < datasSim.ymPosRes) aporteMes = aportePosSetimoMes;
+                    else aporteMes = aportePosDez2031;
                 }
 
                 saldo = saldo * (1 + taxaMensal) + aporteMes;
                 totalAportado += aporteMes;
 
-                if (usarPlano2029 && ano === 2029 && mes === 7) {
+                if (usarPlano2029 && ymAtual === datasSim.ymCarro) {
                     saldo = Math.max(0, saldo - custoCarroMudanca);
                     totalAportado = Math.max(0, totalAportado - custoCarroMudanca);
                 }
@@ -6573,11 +6739,17 @@ END $$;</pre>
             });
         }
 
+        let simBlocosPorFase = {};
+        let modalFaseEdicaoAtual = 3;
+
         function carregarConfigSimCarreira() {
             const salvo = safeGetStorage('mp_sim_carreira_config');
             if (!salvo) return;
             try {
                 const c = JSON.parse(salvo);
+                if (c.blocosPorFase && typeof c.blocosPorFase === 'object') {
+                    simBlocosPorFase = c.blocosPorFase;
+                }
                 if (c.rendaF1 !== undefined && document.getElementById('sim-renda-f1')) document.getElementById('sim-renda-f1').value = c.rendaF1;
                 if (c.aporteF1 !== undefined && document.getElementById('sim-aporte-f1')) document.getElementById('sim-aporte-f1').value = c.aporteF1;
                 if (c.aporteJanela !== undefined && document.getElementById('sim-aporte-janela')) document.getElementById('sim-aporte-janela').value = c.aporteJanela;
@@ -6590,6 +6762,10 @@ END $$;</pre>
                 if (c.modoDivisao && document.getElementById('sim-modo-divisao-gastos')) document.getElementById('sim-modo-divisao-gastos').value = c.modoDivisao;
                 if (c.ipcaAnual !== undefined && document.getElementById('sim-ipca-anual')) document.getElementById('sim-ipca-anual').value = c.ipcaAnual;
                 if (c.descontarIpca !== undefined && document.getElementById('sim-descontar-ipca')) document.getElementById('sim-descontar-ipca').checked = !!c.descontarIpca;
+                if (c.descontarIr !== undefined && document.getElementById('sim-descontar-ir')) document.getElementById('sim-descontar-ir').checked = !!c.descontarIr;
+                if (c.dataFormatura && document.getElementById('sim-data-formatura')) document.getElementById('sim-data-formatura').value = c.dataFormatura;
+                if (c.dataPosRes && document.getElementById('sim-data-posres')) document.getElementById('sim-data-posres').value = c.dataPosRes;
+                if (c.custoMensalCarro !== undefined && document.getElementById('sim-custo-mensal-carro')) document.getElementById('sim-custo-mensal-carro').value = c.custoMensalCarro;
             } catch (e) {}
         }
 
@@ -6606,14 +6782,214 @@ END $$;</pre>
                 taxaAnual: toNum(document.getElementById('sim-taxa-anual')?.value) || 13,
                 modoDivisao: document.getElementById('sim-modo-divisao-gastos')?.value || 'proporcional',
                 ipcaAnual: toNum(document.getElementById('sim-ipca-anual')?.value) || 4.0,
-                descontarIpca: !!document.getElementById('sim-descontar-ipca')?.checked
+                descontarIpca: !!document.getElementById('sim-descontar-ipca')?.checked,
+                descontarIr: !!document.getElementById('sim-descontar-ir')?.checked,
+                dataFormatura: document.getElementById('sim-data-formatura')?.value || '2029-01',
+                dataPosRes: document.getElementById('sim-data-posres')?.value || '2031-12',
+                custoMensalCarro: toNum(document.getElementById('sim-custo-mensal-carro')?.value) || 0,
+                blocosPorFase: simBlocosPorFase
             };
             safeSetStorage('mp_sim_carreira_config', JSON.stringify(payload));
             agendarSyncExtrasNuvem();
         }
 
-        function calcularDivisaoSeteBlocosFase(rendaTotal, valorAporte, modo) {
+        function obterPesosPadraoSobra100() {
+            const raw = {
+                custosFixos: toNum(config.perc_demais) || 40,
+                conforto: toNum(config.perc_conforto) || 15,
+                metas: toNum(config.perc_metas) || 10,
+                lazer: toNum(config.perc_entretenimento) || 10,
+                conhecimento: toNum(config.perc_conhecimento) || 5,
+                leiAnha: toNum(config.perc_doacoes) || 2,
+                outros: toNum(config.perc_outros) || 8
+            };
+            const soma = Math.max(1, Object.values(raw).reduce((a, b) => a + b, 0));
+            const norm = {};
+            let acum = 0;
+            const chaves = Object.keys(raw);
+            chaves.forEach((k, i) => {
+                if (i === chaves.length - 1) norm[k] = Math.max(0, Math.round((100 - acum) * 10) / 10);
+                else {
+                    norm[k] = Math.round((raw[k] / soma) * 1000) / 10;
+                    acum += norm[k];
+                }
+            });
+            return norm;
+        }
+
+        function obterParametrosFase(numFase) {
+            const custoMensalCarro = Math.max(0, toNum(document.getElementById('sim-custo-mensal-carro')?.value));
+            const rendaF1 = toNum(document.getElementById('sim-renda-f1')?.value) || 1500;
+            const aporteF1 = toNum(document.getElementById('sim-aporte-f1')?.value) || 150;
+            const rendaF2 = toNum(document.getElementById('sim-renda-f2')?.value) || 10000;
+            const percF2 = toNum(document.getElementById('sim-perc-f2')?.value) || 30;
+            const aporteF2 = rendaF2 * (percF2 / 100);
+            const aporteJanela = toNum(document.getElementById('sim-aporte-janela')?.value) || 7000;
+            const rendaJanelaRef = Math.max(rendaF2, aporteJanela);
+            const rendaF4 = toNum(document.getElementById('sim-renda-f4')?.value) || 15000;
+            const percF4 = toNum(document.getElementById('sim-perc-f4')?.value) || 30;
+            const aporteF4 = rendaF4 * (percF4 / 100);
+
+            if (numFase === 1) return { nome: '1. Fase Acadêmica', renda: rendaF1, aporte: aporteF1, sobra: Math.max(0, rendaF1 - aporteF1) };
+            if (numFase === 2) return { nome: '2. Janela de Ouro', renda: rendaJanelaRef, aporte: aporteJanela, sobra: Math.max(0, rendaJanelaRef - aporteJanela) };
+            if (numFase === 3) return { nome: '3. Generalista', renda: rendaF2, aporte: aporteF2, sobra: Math.max(0, rendaF2 - custoMensalCarro - aporteF2) };
+            return { nome: '4. Pós-Residência', renda: rendaF4, aporte: aporteF4, sobra: Math.max(0, rendaF4 - custoMensalCarro - aporteF4) };
+        }
+
+        function abrirModalBlocosFase(numFase = 3) {
+            carregarFaseNoModalBlocos(numFase);
+            openModal('modal-sim-blocos-fase');
+            lucide.createIcons();
+        }
+
+        function carregarFaseNoModalBlocos(numFase) {
+            modalFaseEdicaoAtual = numFase;
+            document.querySelectorAll('[data-modal-fase]').forEach(btn => {
+                const ativo = Number(btn.getAttribute('data-modal-fase')) === numFase;
+                btn.className = ativo
+                    ? 'py-1.5 rounded-lg bg-white text-forest shadow-sm transition'
+                    : 'py-1.5 rounded-lg text-slate-500 transition';
+            });
+            const chave = 'f' + numFase;
+            const personalizado = simBlocosPorFase[chave];
+            const valores = personalizado || obterPesosPadraoSobra100();
+
+            document.getElementById('sim-blk-fixos').value = toNum(valores.custosFixos);
+            document.getElementById('sim-blk-conforto').value = toNum(valores.conforto);
+            document.getElementById('sim-blk-metas').value = toNum(valores.metas);
+            document.getElementById('sim-blk-lazer').value = toNum(valores.lazer);
+            document.getElementById('sim-blk-conhec').value = toNum(valores.conhecimento);
+            document.getElementById('sim-blk-anha').value = toNum(valores.leiAnha);
+            document.getElementById('sim-blk-outros').value = toNum(valores.outros);
+
+            atualizarPreviaModalBlocosFase();
+        }
+
+        function lerInputsModalBlocosFase() {
+            return {
+                custosFixos: Math.max(0, toNum(document.getElementById('sim-blk-fixos')?.value)),
+                conforto: Math.max(0, toNum(document.getElementById('sim-blk-conforto')?.value)),
+                metas: Math.max(0, toNum(document.getElementById('sim-blk-metas')?.value)),
+                lazer: Math.max(0, toNum(document.getElementById('sim-blk-lazer')?.value)),
+                conhecimento: Math.max(0, toNum(document.getElementById('sim-blk-conhec')?.value)),
+                leiAnha: Math.max(0, toNum(document.getElementById('sim-blk-anha')?.value)),
+                outros: Math.max(0, toNum(document.getElementById('sim-blk-outros')?.value))
+            };
+        }
+
+        function atualizarPreviaModalBlocosFase() {
+            const p = obterParametrosFase(modalFaseEdicaoAtual);
+            const v = lerInputsModalBlocosFase();
+            const soma = Math.round(Object.values(v).reduce((a, b) => a + b, 0) * 10) / 10;
+            const divisor = soma > 0 ? soma : 100;
+            const isCustom = !!simBlocosPorFase['f' + modalFaseEdicaoAtual];
+
+            const resEl = document.getElementById('modal-sim-fase-resumo');
+            if (resEl) {
+                resEl.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <strong class="text-forest">${p.nome}</strong>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isCustom ? 'bg-emerald-100 text-forest' : 'bg-slate-200 text-slate-600'}">${isCustom ? '✨ Personalizado' : 'Padrão do App'}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-600">
+                        Renda: <strong class="money-val">${formatBRL(p.renda)}</strong> • Inv.: <strong class="text-forest money-val">${formatBRL(p.aporte)}</strong> • <strong>Sobra p/ dividir nos 7 blocos: <span class="text-forest money-val">${formatBRL(p.sobra)}</span></strong>
+                    </p>
+                `;
+            }
+
+            const mapPrev = [
+                ['sim-blk-prev-fixos', v.custosFixos],
+                ['sim-blk-prev-conforto', v.conforto],
+                ['sim-blk-prev-metas', v.metas],
+                ['sim-blk-prev-lazer', v.lazer],
+                ['sim-blk-prev-conhec', v.conhecimento],
+                ['sim-blk-prev-anha', v.leiAnha],
+                ['sim-blk-prev-outros', v.outros]
+            ];
+            mapPrev.forEach(([elId, perc]) => {
+                const el = document.getElementById(elId);
+                if (el) el.innerText = formatBRL(p.sobra * (perc / divisor));
+            });
+
+            const badge = document.getElementById('sim-blk-soma-badge');
+            if (badge) {
+                const ok = Math.abs(soma - 100) < 0.05;
+                badge.innerText = `Soma dos 7 blocos: ${soma.toFixed(1)}%${ok ? ' ✓' : ' (deve fechar 100%)'}`;
+                badge.className = ok ? 'font-extrabold text-forest' : 'font-extrabold text-crimson';
+            }
+        }
+
+        function normalizarModalBlocosFasePara100() {
+            const v = lerInputsModalBlocosFase();
+            const soma = Object.values(v).reduce((a, b) => a + b, 0);
+            if (soma <= 0) return showToast('Informe ao menos um percentual maior que zero.', 'alerta');
+            const ids = [
+                ['sim-blk-fixos', 'custosFixos'],
+                ['sim-blk-conforto', 'conforto'],
+                ['sim-blk-metas', 'metas'],
+                ['sim-blk-lazer', 'lazer'],
+                ['sim-blk-conhec', 'conhecimento'],
+                ['sim-blk-anha', 'leiAnha'],
+                ['sim-blk-outros', 'outros']
+            ];
+            let acum = 0;
+            ids.forEach(([elId, key], idx) => {
+                const val = idx === ids.length - 1
+                    ? Math.max(0, Math.round((100 - acum) * 10) / 10)
+                    : Math.round((v[key] / soma) * 1000) / 10;
+                acum += val;
+                const el = document.getElementById(elId);
+                if (el) el.value = val;
+            });
+            atualizarPreviaModalBlocosFase();
+            showToast('Percentuais ajustados proporcionalmente para 100%!');
+        }
+
+        function restaurarPadraoBlocosFase() {
+            delete simBlocosPorFase['f' + modalFaseEdicaoAtual];
+            salvarConfigSimCarreira();
+            carregarFaseNoModalBlocos(modalFaseEdicaoAtual);
+            atualizarAporteF2();
+            showToast(`Fase ${modalFaseEdicaoAtual} restaurada para o padrão dos 8 blocos do app.`);
+        }
+
+        function salvarBlocosFaseModal(e) {
+            e.preventDefault();
+            const v = lerInputsModalBlocosFase();
+            const soma = Math.round(Object.values(v).reduce((a, b) => a + b, 0) * 10) / 10;
+            if (Math.abs(soma - 100) > 0.15) {
+                return showToast(`A soma dos 7 blocos deve fechar em 100% (atual: ${soma.toFixed(1)}%). Use "Ajustar p/ 100%" se preferir.`, 'erro');
+            }
+            simBlocosPorFase['f' + modalFaseEdicaoAtual] = { ...v };
+            salvarConfigSimCarreira();
+            atualizarAporteF2();
+            closeModal('modal-sim-blocos-fase');
+            showToast(`Percentuais personalizados da Fase ${modalFaseEdicaoAtual} salvos!`);
+        }
+
+        function calcularDivisaoSeteBlocosFase(rendaTotal, valorAporte, modo, numFase = null) {
             const sobraTotal = Math.max(0, rendaTotal - valorAporte);
+            const customFase = numFase ? simBlocosPorFase['f' + numFase] : null;
+            if (customFase && typeof customFase === 'object') {
+                const somaC = Math.max(1,
+                    toNum(customFase.custosFixos) + toNum(customFase.conforto) + toNum(customFase.metas) +
+                    toNum(customFase.lazer) + toNum(customFase.conhecimento) + toNum(customFase.leiAnha) + toNum(customFase.outros)
+                );
+                return {
+                    rendaTotal,
+                    valorAporte,
+                    sobraTotal,
+                    personalizado: true,
+                    custosFixos: sobraTotal * (toNum(customFase.custosFixos) / somaC),
+                    conforto: sobraTotal * (toNum(customFase.conforto) / somaC),
+                    metas: sobraTotal * (toNum(customFase.metas) / somaC),
+                    lazer: sobraTotal * (toNum(customFase.lazer) / somaC),
+                    conhecimento: sobraTotal * (toNum(customFase.conhecimento) / somaC),
+                    leiAnha: sobraTotal * (toNum(customFase.leiAnha) / somaC),
+                    outros: sobraTotal * (toNum(customFase.outros) / somaC)
+                };
+            }
+
             const pFixos = toNum(config.perc_demais) || 40;
             const pConforto = toNum(config.perc_conforto) || 15;
             const pMetas = toNum(config.perc_metas) || 10;
@@ -6667,6 +7043,7 @@ END $$;</pre>
             if (!descontarIpca || anosAteFase <= 0 || ipcaAnual <= 0) return div;
             const fator = Math.pow(1 + (ipcaAnual / 100), anosAteFase);
             return {
+                personalizado: !!div.personalizado,
                 rendaTotal: div.rendaTotal / fator,
                 valorAporte: div.valorAporte / fator,
                 sobraTotal: div.sobraTotal / fator,
@@ -6717,12 +7094,15 @@ END $$;</pre>
                         <strong class="text-slate-800 font-bold money-val ml-1">${formatBRL(divisao.outros)}</strong>
                     </div>
                 </div>
-                <div class="flex items-center justify-between gap-2 pt-1">
-                    <span class="text-[9px] text-slate-500 italic truncate">${notaContextual || 'Valores mensais estimados'}</span>
+                <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5">
+                    <button type="button" onclick="abrirModalBlocosFase(${numFase})" class="px-2 py-1 rounded-lg bg-white border border-sage-200 hover:bg-sage-100 text-[10px] font-extrabold text-forest transition flex items-center gap-1">
+                        ⚙️ ${simBlocosPorFase['f' + numFase] ? '% Personalizado' : 'Ajustar % da Fase'}
+                    </button>
                     <button type="button" onclick="aplicarFaseAoOrcamentoApp(${numFase})" class="text-[10px] font-extrabold text-forest hover:underline shrink-0 flex items-center gap-0.5">
                         Aplicar ao App →
                     </button>
                 </div>
+                <span class="text-[9px] text-slate-400 italic block truncate">${notaContextual || 'Valores mensais estimados'}</span>
             `;
         }
 
@@ -6797,10 +7177,16 @@ END $$;</pre>
                 const mesesDiff = (anoAlvo - dtBaseSim.getFullYear()) * 12 + (mesAlvo - (dtBaseSim.getMonth() + 1));
                 return Math.max(0, mesesDiff / 12);
             };
-            const divF1 = aplicarDeflatorIpcaDivisao(calcularDivisaoSeteBlocosFase(rendaF1, aporteF1, modoDivisao), 0, descontarIpca, ipcaAnual);
-            const divF2Janela = aplicarDeflatorIpcaDivisao(calcularDivisaoSeteBlocosFase(rendaJanelaRef, aporteJanela, modoDivisao), anosAteData(2029, 1), descontarIpca, ipcaAnual);
-            const divF3 = aplicarDeflatorIpcaDivisao(calcularDivisaoSeteBlocosFase(rendaF2, aporteF2, modoDivisao), anosAteData(2029, 7), descontarIpca, ipcaAnual);
-            const divF4 = aplicarDeflatorIpcaDivisao(calcularDivisaoSeteBlocosFase(rendaF4, aporteF4, modoDivisao), anosAteData(2031, 12), descontarIpca, ipcaAnual);
+            const datasSimAt = obterDatasSimulacaoCarreira();
+            const custoMensalCarro = Math.max(0, toNum(document.getElementById('sim-custo-mensal-carro')?.value));
+            const divF1 = aplicarDeflatorIpcaDivisao(calcularDivisaoSeteBlocosFase(rendaF1, aporteF1, modoDivisao, 1), 0, descontarIpca, ipcaAnual);
+            const divF2Janela = aplicarDeflatorIpcaDivisao(calcularDivisaoSeteBlocosFase(rendaJanelaRef, aporteJanela, modoDivisao, 2), anosAteData(datasSimAt.dInicioJanela.getFullYear(), datasSimAt.dInicioJanela.getMonth() + 1), descontarIpca, ipcaAnual);
+            const divF3 = aplicarDeflatorIpcaDivisao(calcularDivisaoSeteBlocosFase(Math.max(0, rendaF2 - custoMensalCarro), aporteF2, modoDivisao, 3), anosAteData(datasSimAt.dCarro.getFullYear(), datasSimAt.dCarro.getMonth() + 1), descontarIpca, ipcaAnual);
+            const divF4 = aplicarDeflatorIpcaDivisao(calcularDivisaoSeteBlocosFase(Math.max(0, rendaF4 - custoMensalCarro), aporteF4, modoDivisao, 4), anosAteData(datasSimAt.dPosRes.getFullYear(), datasSimAt.dPosRes.getMonth() + 1), descontarIpca, ipcaAnual);
+            if (custoMensalCarro > 0) {
+                divF3.rendaTotal = rendaF2;
+                divF4.rendaTotal = rendaF4;
+            }
 
             const elDistF1 = document.getElementById('sim-dist-f1');
             if (elDistF1) elDistF1.innerHTML = gerarMiniCardBlocoFaseHTML(divF1, 1, 'Fase atual de formação', '');
@@ -6838,7 +7224,35 @@ END $$;</pre>
                         <td class="py-2 px-2 text-right money-val font-semibold">${formatBRL(l.f4)}</td>
                     </tr>
                 `).join('');
+
+                window._ultimasLinhasFases = linhas;
+                renderizarTabelaFasesMobile();
             }
+        }
+
+        let faseTabelaMobileAtiva = 1;
+        function selecionarFaseTabelaMobile(num) {
+            faseTabelaMobileAtiva = num;
+            document.querySelectorAll('[data-fase-tab]').forEach(btn => {
+                const ativo = Number(btn.getAttribute('data-fase-tab')) === num;
+                btn.className = ativo
+                    ? 'py-1.5 rounded-lg bg-white text-forest shadow-sm transition'
+                    : 'py-1.5 rounded-lg text-slate-500 transition';
+            });
+            renderizarTabelaFasesMobile();
+        }
+
+        function renderizarTabelaFasesMobile() {
+            const box = document.getElementById('sim-tabela-blocos-mobile');
+            const linhas = window._ultimasLinhasFases || [];
+            if (!box || linhas.length === 0) return;
+            const chave = 'f' + faseTabelaMobileAtiva;
+            box.innerHTML = linhas.map(l => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-100 text-xs ${l.destaque || 'bg-white'}">
+                    <span class="truncate">${l.nome}</span>
+                    <strong class="money-val shrink-0">${formatBRL(l[chave])}</strong>
+                </div>
+            `).join('');
         }
 
         function rodarSimulacaoCarreira() {
@@ -6864,14 +7278,18 @@ END $$;</pre>
             const percF4 = toNum(document.getElementById('sim-perc-f4')?.value) || 30;
             const aportePosDez2031 = rendaF4 * (percF4 / 100);
 
-            const taxaAnualNominal = toNum(document.getElementById('sim-taxa-anual').value) || 13;
+            const datasSim = obterDatasSimulacaoCarreira();
+            const descontarIrSim = !!document.getElementById('sim-descontar-ir')?.checked;
+            const taxaAnualBruta = toNum(document.getElementById('sim-taxa-anual').value) || 13;
+            const taxaAnualNominal = descontarIrSim ? (taxaAnualBruta * 0.85) : taxaAnualBruta;
             const descontarIpcaSim = !!document.getElementById('sim-descontar-ipca')?.checked;
             const ipcaSim = toNum(document.getElementById('sim-ipca-anual')?.value) || 4.0;
             const taxaAnual = descontarIpcaSim
                 ? (((1 + taxaAnualNominal / 100) / (1 + ipcaSim / 100) - 1) * 100)
                 : taxaAnualNominal;
             const taxaMensal = Math.pow(1 + taxaAnual / 100, 1 / 12) - 1;
-            const taxaCompNominal = taxaAnualNominal === 13 ? 8 : 13;
+            const taxaCompBruta = taxaAnualBruta === 13 ? 8 : 13;
+            const taxaCompNominal = descontarIrSim ? (taxaCompBruta * 0.85) : taxaCompBruta;
             const taxaComparacao = descontarIpcaSim
                 ? (((1 + taxaCompNominal / 100) / (1 + ipcaSim / 100) - 1) * 100)
                 : taxaCompNominal;
@@ -6879,13 +7297,21 @@ END $$;</pre>
 
             const alvoPatrimonioRendaPassiva = taxaMensal > 0 ? Math.round(rendaPassivaMeta / taxaMensal) : 488432;
 
+            const fmtMesCurtoAno = (dt) => {
+                const m = dt.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
+                return `${m.charAt(0).toUpperCase() + m.slice(1)}/${String(dt.getFullYear()).slice(2)}`;
+            };
+            const dPicoJanela = new Date(datasSim.dCarro.getFullYear(), datasSim.dCarro.getMonth() - 1, 1);
+            const lblPicoJanela = fmtMesCurtoAno(dPicoJanela);
+            const lblMesCarro = fmtMesCurtoAno(datasSim.dCarro);
+
             const dataInicio = obterDataInicioSimulacao();
             const anoLimiteGrafico = dataInicio.getFullYear() + 15;
             const labels = [];
             const valores = [];
             const valoresComp = [];
             const marcos = [
-                { alvo: 45000, titulo: 'Pico Janela Ouro (Jun/29)', dataAtingida: null, idadeAtingida: null, sub: 'Alvo: R$ 45.000,00' },
+                { alvo: 45000, titulo: `Pico Janela Ouro (${lblPicoJanela})`, dataAtingida: null, idadeAtingida: null, sub: 'Alvo: R$ 45.000,00' },
                 { alvo: 100000, titulo: 'Primeiros R$ 100k Líquidos', dataAtingida: null, idadeAtingida: null, sub: 'Alvo: R$ 100.000,00' },
                 { alvo: alvoPatrimonioRendaPassiva, titulo: `Renda Passiva ${formatCompactBRL(rendaPassivaMeta)}/mês`, dataAtingida: null, idadeAtingida: null, sub: `Capital: ${formatBRL(alvoPatrimonioRendaPassiva)}` },
                 { alvo: 500000, titulo: 'Meio Milhão (R$ 500k)', dataAtingida: null, idadeAtingida: null, sub: 'Alvo: R$ 500.000,00' },
@@ -6905,18 +7331,19 @@ END $$;</pre>
                 const mes = d.getMonth() + 1;
                 const idadeNoMes = idadeBase + Math.floor(m / 12);
 
+                const ymAtual = ano * 12 + mes;
                 let aporteDoMes = 0;
-                if (ano < 2029) aporteDoMes = aporteF1;
-                else if (ano === 2029 && mes <= 6) aporteDoMes = aporteJanelaOuro;
-                else if (ano < 2031 || (ano === 2031 && mes < 12)) aporteDoMes = aportePosSetimoMes;
+                if (ymAtual < datasSim.ymJanelaIni) aporteDoMes = aporteF1;
+                else if (ymAtual < datasSim.ymCarro) aporteDoMes = aporteJanelaOuro;
+                else if (ymAtual < datasSim.ymPosRes) aporteDoMes = aportePosSetimoMes;
                 else aporteDoMes = aportePosDez2031;
 
                 if (m > 0) {
                     saldoAcumulado = saldoAcumulado * (1 + taxaMensal) + aporteDoMes;
                     saldoOtimista13 = saldoOtimista13 * (1 + taxaMensalComp) + aporteDoMes;
                 }
-                if (ano === 2029 && mes === 6) caixaJunho2029 = saldoAcumulado;
-                if (ano === 2029 && mes === 7) {
+                if (ymAtual === datasSim.ymCarro - 1) caixaJunho2029 = saldoAcumulado;
+                if (ymAtual === datasSim.ymCarro) {
                     saldoAcumulado = Math.max(0, saldoAcumulado - custoCarroMudanca);
                     saldoOtimista13 = Math.max(0, saldoOtimista13 - custoCarroMudanca);
                     sobraJulho2029 = saldoAcumulado;
@@ -6936,10 +7363,10 @@ END $$;</pre>
                     label10Anos = s10.charAt(0).toUpperCase() + s10.slice(1);
                 }
 
-                if (m === 0 || (ano === 2029 && (mes === 6 || mes === 7)) || (mes === 12 && ano <= anoLimiteGrafico)) {
+                if (m === 0 || ymAtual === (datasSim.ymCarro - 1) || ymAtual === datasSim.ymCarro || (mes === 12 && ano <= anoLimiteGrafico)) {
                     const mesCurto = d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
                     const mesCap = mesCurto.charAt(0).toUpperCase() + mesCurto.slice(1);
-                    const prefixo = (ano === 2029 && mes === 7) ? 'Jul(Carro)/' : `${mesCap}/`;
+                    const prefixo = (ymAtual === datasSim.ymCarro) ? `${mesCap}(Carro)/` : `${mesCap}/`;
                     labels.push(`${prefixo}${String(ano).slice(2)} (${idadeNoMes}a)`);
                     valores.push(Math.round(saldoAcumulado));
                     valoresComp.push(Math.round(saldoOtimista13));
@@ -6947,7 +7374,7 @@ END $$;</pre>
             }
 
             document.getElementById('sim-caixa-jun2029').innerText = formatBRL(caixaJunho2029);
-            document.getElementById('sim-sobra-pos-carro').innerText = `Reserva intacta pós-carro (Jul/29 • ${idadeJulho2029}a): ${formatBRL(sobraJulho2029)}`;
+            document.getElementById('sim-sobra-pos-carro').innerText = `Reserva intacta pós-carro (${lblMesCarro} • ${idadeJulho2029}a): ${formatBRL(sobraJulho2029)}`;
             document.getElementById('sim-patrimonio-5anos').innerText = `10 Anos (${label10Anos} • ${idadeBase + 10}a): ${formatBRL(patrimonio10Anos)}`;
 
             document.getElementById('marcos-patrimonio-grid').innerHTML = marcos.map(m => `
@@ -7262,54 +7689,146 @@ END $$;</pre>
                 }).join('');
         }
 
+        let sonhosOrdemAtual = 'prazo';
+
+        function editarSonho(id) {
+            const item = sonhos.find(s => String(s.id) === String(id));
+            if (!item) return;
+            document.getElementById('son-id').value = item.id;
+            document.getElementById('son-titulo').value = item.titulo || '';
+            document.getElementById('son-alvo').value = toNum(item.valor_alvo);
+            document.getElementById('son-atual').value = toNum(item.valor_atual);
+            document.getElementById('son-data').value = item.data_limite || '';
+            document.getElementById('son-prioridade').value = item.prioridade || 'Media';
+            document.getElementById('btn-submit-sonho').innerText = 'Atualizar Objetivo';
+            document.getElementById('son-titulo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            document.getElementById('son-titulo').focus();
+            showToast(`Editando "${item.titulo}". Altere os campos e clique em Atualizar Objetivo.`);
+        }
+
+        function calcularPmtComJuros(falta, meses, taxaMensal) {
+            if (falta <= 0) return 0;
+            if (meses <= 1 || taxaMensal <= 0) return falta / Math.max(1, meses);
+            const fator = Math.pow(1 + taxaMensal, meses) - 1;
+            return fator > 0 ? (falta * taxaMensal) / fator : (falta / meses);
+        }
+
         function renderizarModuloSonhos() {
             const grid = document.getElementById('sonhos-grid');
+            const resumoBar = document.getElementById('sonhos-resumo-bar');
+            const taxaOtimista = toNum(projConfig.taxaOtimista) || 13;
+            const taxaMensal = Math.pow(1 + (taxaOtimista / 100), 1 / 12) - 1;
+            const mesSel = document.getElementById('month-filter')?.value || getLocalMonthISO();
+            const tetoBlocoMetas = obterEntradaPrevistaMes(mesSel) * ((toNum(config.perc_metas) || 10) / 100);
+
             if (sonhos.length === 0) {
+                if (resumoBar) {
+                    resumoBar.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="font-bold text-slate-700">🎯 Bloco 4. Metas disponível no mês (${config.perc_metas}%): <strong class="text-forest money-val">${formatBRL(tetoBlocoMetas)}/mês</strong></span>
+                            <span class="text-slate-400">Cadastre seu primeiro objetivo ao lado</span>
+                        </div>
+                    `;
+                }
                 grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-slate-400 text-xs border border-slate-100">Cadastre aqui a meta do seu Carro (Julho/2029) ou outros sonhos para acompanhar a barra de progresso.</div>`;
                 return;
             }
 
             const hoje = new Date();
-            grid.innerHTML = sonhos.map(s => {
-                const perc = Math.min(100, Math.round((toNum(s.valor_atual) / Math.max(1, toNum(s.valor_alvo))) * 100));
-                const falta = Math.max(0, toNum(s.valor_alvo) - toNum(s.valor_atual));
+            const pesoPrio = { Alta: 1, Media: 2, Baixa: 3 };
+            const enriquecidos = sonhos.map(s => {
+                const alvo = Math.max(1, toNum(s.valor_alvo));
+                const atual = Math.max(0, toNum(s.valor_atual));
+                const perc = Math.min(100, Math.round((atual / alvo) * 100));
+                const falta = Math.max(0, alvo - atual);
                 const dLimite = new Date((s.data_limite || '2029-07-01') + 'T00:00:00');
                 const mesesRestantes = Math.max(1, (dLimite.getFullYear() - hoje.getFullYear()) * 12 + (dLimite.getMonth() - hoje.getMonth()));
-                const aporteMensalSugerido = falta > 0 ? falta / mesesRestantes : 0;
+                const aporteLinear = falta > 0 ? falta / mesesRestantes : 0;
+                const aporteComJuros = calcularPmtComJuros(falta, mesesRestantes, taxaMensal);
+                return { ...s, alvo, atual, perc, falta, mesesRestantes, aporteLinear, aporteComJuros, concluido: perc >= 100 };
+            });
 
-                return `
-                    <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-100 flex flex-col justify-between space-y-4">
+            if (sonhosOrdemAtual === 'prioridade') {
+                enriquecidos.sort((a, b) => (pesoPrio[a.prioridade] || 2) - (pesoPrio[b.prioridade] || 2) || a.mesesRestantes - b.mesesRestantes);
+            } else if (sonhosOrdemAtual === 'progresso') {
+                enriquecidos.sort((a, b) => b.perc - a.perc);
+            } else {
+                enriquecidos.sort((a, b) => a.mesesRestantes - b.mesesRestantes);
+            }
+
+            const somaAtual = enriquecidos.reduce((a, b) => a + b.atual, 0);
+            const somaAlvo = enriquecidos.reduce((a, b) => a + b.alvo, 0);
+            const percGeral = somaAlvo > 0 ? Math.min(100, Math.round((somaAtual / somaAlvo) * 100)) : 0;
+            const somaEsforcoJuros = enriquecidos.reduce((a, b) => a + b.aporteComJuros, 0);
+            const cabeNoBloco = somaEsforcoJuros <= tetoBlocoMetas + 0.5;
+
+            if (resumoBar) {
+                resumoBar.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <div class="flex justify-between items-start gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-sage-100 text-forest">Prioridade ${s.prioridade}</span>
-                                <div class="flex items-center gap-1">
-                                    <button onclick="aportarSonhoPrompt('${s.id}')" class="px-2 py-1 rounded-lg bg-sage-50 text-forest hover:bg-sage-100 text-xs font-bold flex items-center gap-1">
-                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Guardar
-                                    </button>
-                                    <button onclick="excluirSonho('${s.id}')" class="p-1 text-slate-400 hover:text-crimson"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                                </div>
-                            </div>
-                            <h4 class="font-bold text-slate-800 text-base mt-2">${escapeHTML(s.titulo)}</h4>
-                            <p class="text-xs text-slate-400">Prazo: ${formatDataBR(s.data_limite)} (${mesesRestantes} meses)</p>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sage-600 block">Consolidado de Sonhos &amp; Conexão c/ Bloco Metas</span>
+                            <p class="text-xs text-slate-600 mt-0.5">
+                                Guardado: <strong class="text-forest money-val">${formatBRL(somaAtual)}</strong> de <strong class="money-val">${formatBRL(somaAlvo)}</strong> (${percGeral}%)
+                            </p>
                         </div>
-
-                        <div class="space-y-1.5">
-                            <div class="flex justify-between text-xs">
-                                <strong class="text-forest money-val">${formatBRL(s.valor_atual)}</strong>
-                                <span class="text-slate-400">de ${formatBRL(s.valor_alvo)} (${perc}%)</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                                <div class="h-full bg-sage-500 rounded-full" style="width: ${perc}%"></div>
-                            </div>
-                        </div>
-
-                        <div class="pt-3 border-t border-slate-100 flex justify-between items-center text-xs">
-                            <span class="text-slate-400">Ritmo mensal sugerido:</span>
-                            <strong class="text-slate-700 money-val">${formatBRL(aporteMensalSugerido)}/mês</strong>
-                        </div>
+                        <select id="son-ordenar" onchange="sonhosOrdemAtual = this.value; renderizarModuloSonhos(); lucide.createIcons();" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+                            <option value="prazo" ${sonhosOrdemAtual === 'prazo' ? 'selected' : ''}>Ordenar: Prazo</option>
+                            <option value="prioridade" ${sonhosOrdemAtual === 'prioridade' ? 'selected' : ''}>Ordenar: Prioridade</option>
+                            <option value="progresso" ${sonhosOrdemAtual === 'progresso' ? 'selected' : ''}>Ordenar: Progresso</option>
+                        </select>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full hero-gradient rounded-full transition-all" style="width: ${percGeral}%"></div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1">
+                        <span class="${cabeNoBloco ? 'text-forest' : 'text-amber-700'} font-bold">
+                            ${cabeNoBloco ? '✅' : '⚠️'} Esforço total (${taxaOtimista}% a.a.): <strong class="money-val">${formatBRL(somaEsforcoJuros)}/mês</strong>
+                        </span>
+                        <span class="text-slate-500">Bloco 4. Metas hoje: <strong class="text-slate-700 money-val">${formatBRL(tetoBlocoMetas)}/mês</strong></span>
                     </div>
                 `;
-            }).join('');
+            }
+
+            grid.innerHTML = enriquecidos.map(s => `
+                <div class="bg-white rounded-3xl p-5 md:p-6 card-shadow border ${s.concluido ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-100'} flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${s.concluido ? 'bg-emerald-100 text-forest' : 'bg-sage-100 text-forest'}">
+                                    ${s.concluido ? '🏆 Meta Concluída!' : `Prioridade ${s.prioridade}`}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button onclick="aportarSonhoPrompt('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-sage-50 text-forest hover:bg-sage-100 text-xs font-bold flex items-center gap-1 transition">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Guardar
+                                </button>
+                                <button onclick="editarSonho('${s.id}')" title="Editar objetivo" class="touch-action-btn rounded-lg text-slate-400 hover:text-slate-700"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button onclick="excluirSonho('${s.id}')" title="Excluir objetivo" class="touch-action-btn rounded-lg text-slate-400 hover:text-crimson"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-base mt-2">${escapeHTML(s.titulo)}</h4>
+                        <p class="text-xs text-slate-400">Prazo: ${formatDataBR(s.data_limite)} (${s.mesesRestantes} ${s.mesesRestantes === 1 ? 'mês' : 'meses'})</p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs">
+                            <strong class="text-forest money-val">${formatBRL(s.atual)}</strong>
+                            <span class="text-slate-400">de ${formatBRL(s.alvo)} (${s.perc}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full ${s.concluido ? 'bg-emerald-500' : 'bg-sage-500'} rounded-full transition-all" style="width: ${s.perc}%"></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 space-y-1 text-xs">
+                        ${s.concluido
+                            ? `<div class="flex justify-between items-center text-forest font-bold"><span>Objetivo 100% alcançado!</span><span>🎉</span></div>`
+                            : `<div class="flex justify-between items-center"><span class="text-slate-400">Sem juros (linear):</span><span class="text-slate-600 font-semibold money-val">${formatBRL(s.aporteLinear)}/mês</span></div>
+                               <div class="flex justify-between items-center"><span class="text-forest font-semibold">Rendendo ${taxaOtimista}% a.a.:</span><strong class="text-forest money-val">${formatBRL(s.aporteComJuros)}/mês</strong></div>`
+                        }
+                    </div>
+                </div>
+            `).join('');
         }
 
         function filtrarLancamentosDashboard() {
@@ -7826,12 +8345,14 @@ END $$;</pre>
             if (!container) return;
             const valorUnit = toNum(document.getElementById('sim-plantao-unit')?.value) || 1200;
             const qtdMes = Math.max(1, toNum(document.getElementById('sim-plantao-qtd')?.value) || 2);
+            const percInv = Math.min(100, Math.max(0, toNum(document.getElementById('sim-plantao-perc-inv')?.value ?? 50)));
+            const percLivre = 100 - percInv;
             const taxaAnual = toNum(document.getElementById('sim-plantao-taxa')?.value) || 13;
             const taxaMensal = Math.pow(1 + (taxaAnual / 100), 1 / 12) - 1;
 
             const brutoTotalMes = valorUnit * qtdMes;
-            const lazerHoje = brutoTotalMes * 0.5;
-            const aporteHoje = brutoTotalMes * 0.5;
+            const lazerHoje = brutoTotalMes * (percLivre / 100);
+            const aporteHoje = brutoTotalMes * (percInv / 100);
 
             const vf5AnosUnico = aporteHoje * Math.pow(1 + (taxaAnual / 100), 5);
             const vf10AnosUnico = aporteHoje * Math.pow(1 + (taxaAnual / 100), 10);
@@ -7846,12 +8367,12 @@ END $$;</pre>
 
             container.innerHTML = `
                 <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-col justify-between">
-                    <span class="text-[10px] font-bold uppercase text-forest">🎉 50% Lazer Hoje (Sem Culpa)</span>
+                    <span class="text-[10px] font-bold uppercase text-forest">🎉 ${percLivre}% Livre Hoje</span>
                     <strong class="text-lg font-extrabold text-forest money-val mt-1">${formatBRL(lazerHoje)}</strong>
                     <span class="text-[10px] text-slate-500 mt-0.5">De ${formatBRL(brutoTotalMes)} em ${qtdMes} plantão(ões)</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-sage-50/80 border border-sage-200 flex flex-col justify-between">
-                    <span class="text-[10px] font-bold uppercase text-forest">🛡️ 50% Investido Hoje</span>
+                    <span class="text-[10px] font-bold uppercase text-forest">🛡️ ${percInv}% Investido Hoje</span>
                     <strong class="text-lg font-extrabold text-slate-800 money-val mt-1">${formatBRL(aporteHoje)}</strong>
                     <span class="text-[10px] text-slate-500 mt-0.5">Em 5 anos vira <strong class="text-forest">${formatBRL(vf5AnosUnico)}</strong></span>
                 </div>
@@ -7878,8 +8399,10 @@ END $$;</pre>
             if (selectCat && Array.from(selectCat.options).some(o => o.value === 'Plantões')) {
                 selectCat.value = 'Plantões';
             }
-            document.getElementById('ent-is-extra').checked = true;
-            document.getElementById('ent-recorrencia').value = 'Extra_50_50';
+            const percInvSel = toNum(document.getElementById('sim-plantao-perc-inv')?.value ?? 50);
+            const usar5050 = percInvSel === 50;
+            document.getElementById('ent-is-extra').checked = usar5050;
+            document.getElementById('ent-recorrencia').value = usar5050 ? 'Extra_50_50' : 'Extra_Livre';
             document.getElementById('ent-descricao').value = qtdMes > 1 ? `${qtdMes} Plantões Extras (${formatBRL(valorUnit)} cada)` : `Plantão Extra`;
             if (!document.getElementById('ent-data').value) {
                 document.getElementById('ent-data').value = getLocalDateISO();
@@ -7887,7 +8410,7 @@ END $$;</pre>
             calcularPreviaDistribuicao();
             switchTab('entradas');
             setTimeout(() => document.getElementById('ent-valor')?.focus(), 80);
-            showToast(`Plantão de ${formatBRL(total)} (Regra 50/50) preenchido no formulário! Clique em Salvar Entrada.`);
+            showToast(`Plantão de ${formatBRL(total)} (${usar5050 ? 'Regra 50/50' : 'Extra Livre'}) preenchido no formulário!`);
         }
 
         // ==================== 2. BACKUP COMPLETO E RESTAURAÇÃO (.JSON) ====================
@@ -8086,6 +8609,7 @@ END $$;</pre>
                     'mp_alocacao_alvo'
                 ];
                 alocacaoAlvo = { ...ALOCACAO_ALVO_PADRAO };
+                simBlocosPorFase = {};
                 cartaoConfig = { nome: 'Cartão Principal', diaFechamento: 25, diaVencimento: 5, limite: 3000 };
                 contasBancarias = [...CONTAS_PADRAO];
                 mapaContaTransacao = {};
@@ -8109,7 +8633,10 @@ END $$;</pre>
                     'sim-perc-f4': 30,
                     'sim-taxa-anual': 13,
                     'sim-modo-divisao-gastos': 'proporcional',
-                    'sim-ipca-anual': 4.0
+                    'sim-ipca-anual': 4.0,
+                    'sim-data-formatura': '2029-01',
+                    'sim-data-posres': '2031-12',
+                    'sim-custo-mensal-carro': 0
                 };
                 Object.entries(defaultsSim).forEach(([elId, val]) => {
                     const el = document.getElementById(elId);
@@ -8117,6 +8644,8 @@ END $$;</pre>
                 });
                 const chkIpca = document.getElementById('sim-descontar-ipca');
                 if (chkIpca) chkIpca.checked = false;
+                const chkIr = document.getElementById('sim-descontar-ir');
+                if (chkIr) chkIr.checked = false;
 
                 carregarConfigProjecao();
                 renderizarAtalhosSaida();
@@ -8450,7 +8979,7 @@ END $$;</pre>
             const transMes = transacoes.filter(t => t.data && String(t.data).startsWith(mesSelecionado));
             const entradasMes = transMes.filter(t => t.tipo === 'entrada' && !isTransferenciaInterna(t)).reduce((a, b) => a + toNum(b.valor), 0);
             const saidasMes = transMes.filter(t => t.tipo === 'saida').reduce((a, b) => a + toNum(b.valor), 0);
-            const pisoRendaBase = toNum(config.renda_base_prevista) || 1500;
+            const pisoRendaBase = obterEntradaPrevistaMes(mesSelecionado);
             const rendaRef = Math.max(entradasMes, pisoRendaBase);
 
             const { aportesReservaMes, aportesCarteiraMes, totalInvestidoNoMes, metaEcoTotal } = ultimoResumoAportesMes;
@@ -8570,8 +9099,15 @@ END $$;</pre>
             if (el) el.classList.add('hidden');
         }
         document.addEventListener('keydown', (ev) => {
-            if (ev.key !== 'Escape') return;
             const customDlg = document.getElementById('modal-custom-dialog');
+            if (ev.key === 'Enter' && customDlg && !customDlg.classList.contains('hidden')) {
+                if (document.activeElement && document.activeElement.id === 'dialog-input') {
+                    ev.preventDefault();
+                    fecharDialogoCustom(true);
+                }
+                return;
+            }
+            if (ev.key !== 'Escape') return;
             if (customDlg && !customDlg.classList.contains('hidden')) {
                 fecharDialogoCustom(false);
                 return;

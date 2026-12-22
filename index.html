@@ -180,7 +180,7 @@
 <body class="min-h-screen flex flex-col lg:flex-row pb-24 lg:pb-0">
 
     <!-- CONTAINER DE NOTIFICAÇÕES FLUTUANTES (TOASTS) -->
-    <div id="toast-container" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-4 z-50 flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-4 z-[100] flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
 
     <!-- MENU LATERAL (DESKTOP) -->
     <aside class="hidden lg:flex flex-col w-64 bg-white border-r border-slate-200/70 p-5 fixed h-full z-20 overflow-y-auto">
@@ -2012,6 +2012,7 @@
   ...
 };' class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-[11px] font-mono leading-relaxed"></textarea>
                 <button type="button" onclick="salvarConfigFirebase()" class="w-full hero-gradient text-white font-semibold py-2.5 rounded-xl text-sm">Salvar Configuração do Firebase</button>
+                <p id="fb-config-msg" class="hidden text-[11px] font-semibold px-3 py-2 rounded-xl"></p>
             </div>
 
             <!-- PASSO 2: LOGIN PRIVADO (E-MAIL E SENHA) -->
@@ -4393,7 +4394,7 @@ service cloud.firestore {
             const campos = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
             const cfg = {};
             campos.forEach(c => {
-                const rx = new RegExp(`["']?${c}["']?\s*:\s*["']([^"']+)["']`);
+                const rx = new RegExp(`["']?${c}["']?\\s*:\\s*["']([^"']+)["']`);
                 const m = objTxt.match(rx);
                 if (m && m[1]) cfg[c] = m[1].trim();
             });
@@ -4402,11 +4403,22 @@ service cloud.firestore {
 
         function salvarConfigFirebase() {
             const raw = document.getElementById('fb-config-input')?.value || '';
+            const msgEl = document.getElementById('fb-config-msg');
             const cfg = parsearFirebaseConfig(raw);
             if (!cfg) {
-                return showToast('Não encontrei apiKey e projectId. Cole o bloco firebaseConfig completo do Firebase.', 'erro');
+                const txtErro = 'Não encontrei apiKey e projectId. Cole o bloco firebaseConfig completo do Firebase.';
+                if (msgEl) {
+                    msgEl.textContent = txtErro;
+                    msgEl.className = 'text-[11px] font-semibold px-3 py-2 rounded-xl bg-red-50 text-red-700 border border-red-200';
+                }
+                return showToast(txtErro, 'erro');
             }
             safeSetStorage('mp_fb_config', JSON.stringify(cfg));
+            const txtOk = 'Configuração salva! Agora entre ou crie sua conta logo abaixo.';
+            if (msgEl) {
+                msgEl.textContent = txtOk;
+                msgEl.className = 'text-[11px] font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
+            }
             showToast('Configuração do Firebase salva! Agora entre ou crie sua conta abaixo.');
             initSupabase();
         }

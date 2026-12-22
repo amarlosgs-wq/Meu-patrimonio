@@ -7,7 +7,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Meu Patrimônio">
-    <link rel="manifest" href='data:application/manifest+json,{"name":"Meu Patrim%C3%B4nio","short_name":"Patrim%C3%B4nio","start_url":"./","display":"standalone","background_color":"#F4F6F5","theme_color":"#1B4332","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2742%27 fill=%27%231B4332%27/%3E%3Ctext x=%2796%27 y=%27128%27 font-family=%27sans-serif%27 font-size=%27104%27 font-weight=%27800%27 fill=%27white%27 text-anchor=%27middle%27%3EM%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
     <title>Meu Patrimônio — Gestão Financeira & Comportamental</title>
     
     <!-- Google Fonts: Plus Jakarta Sans -->
@@ -2357,7 +2359,7 @@ service cloud.firestore {
     </div>
 
     <!-- MODAL CUSTOMIZADO UNIVERSAL (SUBSTITUI PROMPT E CONFIRM NATIVOS) -->
-    <div id="modal-custom-dialog" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div id="modal-custom-dialog" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-[70]">
         <div class="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-xl">
             <div class="flex justify-between items-center">
                 <h3 id="dialog-title" class="font-bold text-slate-800 text-base">Confirmação</h3>
@@ -2466,8 +2468,8 @@ service cloud.firestore {
 
         function calcularSaldoDisponivelReal() {
             const totalSaldoInicialContas = contasBancarias.reduce((acc, c) => acc + toNum(c.saldoInicial), 0);
-            const totalEntradasGlobal = transacoes.filter(t => t.tipo === 'entrada').reduce((acc, t) => acc + toNum(t.valor), 0);
-            const totalSaidasPagasGlobal = transacoes.filter(t => t.tipo === 'saida' && !isTransacaoPendente(t)).reduce((acc, t) => acc + toNum(t.valor), 0);
+            const totalEntradasGlobal = transacoes.filter(t => t.tipo === 'entrada' && !isTransferenciaInterna(t)).reduce((acc, t) => acc + toNum(t.valor), 0);
+            const totalSaidasPagasGlobal = transacoes.filter(t => t.tipo === 'saida' && !isTransacaoPendente(t) && !isTransferenciaInterna(t)).reduce((acc, t) => acc + toNum(t.valor), 0);
             const totalAportesReservaGlobal = reservaMovs.filter(r => r.tipo === 'aporte' && isReservaAfetaCaixa(r)).reduce((acc, r) => acc + toNum(r.valor), 0);
             return totalSaldoInicialContas + totalEntradasGlobal - totalSaidasPagasGlobal - totalAportesReservaGlobal;
         }
@@ -6705,8 +6707,10 @@ service cloud.firestore {
 
         function calcularEvolucaoMesAMes(capitalInicial, mesesMax, taxaAnual, usarPlano2029, aporteFixoMensal) {
             const descontarIR = !!document.getElementById('sim-descontar-ir')?.checked;
-            const taxaAnualLiquida = descontarIR ? (taxaAnual * 0.85) : taxaAnual;
-            const taxaMensal = Math.pow(1 + (taxaAnualLiquida / 100), 1 / 12) - 1;
+            const aliquotaIR = descontarIR ? 0.15 : 0;
+            // Juros compostos rodam na taxa bruta; o IR de longo prazo (15%) incide sobre o ganho no resgate
+            const taxaMensal = Math.pow(1 + (taxaAnual / 100), 1 / 12) - 1;
+            const taxaMensalRenda = descontarIR ? (taxaMensal * 0.85) : taxaMensal;
             const datasSim = obterDatasSimulacaoCarreira();
             const aporteF1 = toNum(document.getElementById('sim-aporte-f1')?.value) || 150;
             const aporteJanelaOuro = toNum(document.getElementById('sim-aporte-janela')?.value) || 7000;
@@ -6759,17 +6763,19 @@ service cloud.firestore {
                     totalAportado = Math.max(0, totalAportado - custoCarroMudanca);
                 }
 
-                const jurosAcumulados = Math.max(0, saldo - totalAportado);
-                const rendaPassivaMensal = saldo * taxaMensal;
+                const jurosBrutos = Math.max(0, saldo - totalAportado);
+                const jurosLiquidos = jurosBrutos * (1 - aliquotaIR);
+                const saldoLiquido = descontarIR ? (totalAportado + jurosLiquidos) : saldo;
+                const rendaPassivaMensal = saldoLiquido * taxaMensalRenda;
                 historico.push({
                     mes: m,
                     ano,
                     mesCalendario: mes,
                     idade: idadeNoMes,
                     dataFmt: d.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }),
-                    saldo,
+                    saldo: saldoLiquido,
                     totalAportado,
-                    jurosAcumulados,
+                    jurosAcumulados: jurosLiquidos,
                     rendaPassivaMensal
                 });
             }
